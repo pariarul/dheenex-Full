@@ -85,6 +85,8 @@ services:
       PORT: "5000"
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
       SITE_REVALIDATE_URL: http://site:3100/api/revalidate
+      # Java and Python answers in assessments run on the piston service below (start it with --profile coderunner)
+      CODE_RUNNER_URL: ${CODE_RUNNER_URL:-http://piston:2000/api/v2}
     volumes:
       - uploads:/app/uploads
     depends_on:
@@ -100,6 +102,22 @@ services:
         limits:
           memory: ${SERVER_MEMORY:-1536m}
     stop_grace_period: 30s
+
+  # Sandbox that runs Java and Python assessment answers (JavaScript runs inside the server). Optional:
+  #   docker compose --profile coderunner up -d piston
+  # then install the languages once (see server/docs/CODE_RUNNER.md). Piston needs `privileged` to build its
+  # per-run sandboxes (namespaces, cgroups); it is only reachable on the internal network, never from outside.
+  piston:
+    image: ghcr.io/engineer-man/piston:latest
+    profiles: [coderunner]
+    <<: *restart
+    privileged: true
+    volumes:
+      - piston-packages:/piston/packages
+    tmpfs:
+      - /piston/jobs:exec,uid=1000,gid=1000,mode=711
+    networks: [default]
+    logging: *logging
 
   admin:
     image: ${IMAGE_REGISTRY:-ghcr.io/your-org}/dheenex-admin:${IMAGE_TAG:-latest}
@@ -239,3 +257,4 @@ volumes:
   acme-webroot:
   caddydata:
   caddyconfig:
+  piston-packages:
