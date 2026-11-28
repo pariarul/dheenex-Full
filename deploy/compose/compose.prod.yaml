@@ -1,0 +1,241 @@
+# DheeneX One on a single VPS. Run from deploy/compose/ with a filled-in .env (copy .env.example):
+#
+#   docker compose -f compose.prod.yaml pull
+#   docker compose -f compose.prod.yaml run --rm migrate check      # schema must match before the new version
+#   docker compose -f compose.prod.yaml up -d
+#
+# Edge: COMPOSE_PROFILES=nginx (Nginx + certbot, wildcard certificate) or COMPOSE_PROFILES=caddy (on-demand TLS).
+# Database: the bundled Postgres (default) or a managed one; to use a managed database set DATABASE_URL to it and
+# start with `--scale postgres=0` (the backup service then dumps the managed database).
+# Observability: add `-f compose.observability.yaml`.
+name: dheenex
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "5"
+    tag: "{{.Name}}"
+
+x-restart: &restart
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    <<: *restart
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-dheenex}
+      POSTGRES_USER: ${POSTGRES_USER:-dheenex}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    command: >
+      postgres
+      -c max_connections=${POSTGRES_MAX_CONNECTIONS:-200}
+      -c shared_buffers=${POSTGRES_SHARED_BUFFERS:-512MB}
+      -c log_min_duration_statement=${POSTGRES_SLOW_MS:-1000}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [default]
+    logging: *logging
+    shm_size: 256mb
+
+  redis:
+    image: redis:7.4-alpine
+    <<: *restart
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "${REDIS_MAXMEMORY:-256mb}", "--maxmemory-policy", "noeviction", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD}"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$${REDIS_PASSWORD}\" --no-auth-warning ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    networks: [default]
+    logging: *logging
+
+  # Schema check / migrations / seed. Not started by `up`; run it: `docker compose run --rm migrate <check|deploy|seed>`
+  migrate:
+    image: ${IMAGE_REGISTRY:-ghcr.io/your-org}/dheenex-server-tools:${IMAGE_TAG:-latest}
+    profiles: ["tools"]
+    env_file: .env
+    environment:
+      DATABASE_URL: ${MIGRATE_DATABASE_URL:-${DATABASE_URL}}
+    volumes:
+      # Reviewed SQL to apply with `migrate apply-sql /sql/pending-xyz.sql`
+      - ./sql:/sql:ro
+    networks: [default]
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: false
+
+  server:
+    image: ${IMAGE_REGISTRY:-ghcr.io/your-org}/dheenex-server:${IMAGE_TAG:-latest}
+    <<: *restart
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: "5000"
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+      SITE_REVALIDATE_URL: http://site:3100/api/revalidate
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: false
+      redis:
+        condition: service_healthy
+    networks: [default, edge]
+    logging: *logging
+    deploy:
+      resources:
+        limits:
+          memory: ${SERVER_MEMORY:-1536m}
+    stop_grace_period: 30s
+
+  admin:
+    image: ${IMAGE_REGISTRY:-ghcr.io/your-org}/dheenex-admin:${IMAGE_TAG:-latest}
+    <<: *restart
+    environment:
+      NODE_ENV: production
+    networks: [edge]
+    logging: *logging
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+
+  site:
+    image: ${IMAGE_REGISTRY:-ghcr.io/your-org}/dheenex-site:${IMAGE_TAG:-latest}
+    <<: *restart
+    environment:
+      NODE_ENV: production
+      API_URL: http://server:5000
+      SITE_REVALIDATE_SECRET: ${SITE_REVALIDATE_SECRET:?set SITE_REVALIDATE_SECRET}
+      SITE_SCHEME: https
+    volumes:
+      - sitecache:/app/.next/cache
+    networks: [edge]
+    logging: *logging
+    deploy:
+      resources:
+        limits:
+          memory: 768m
+
+  # ── Edge option 1: Nginx + certbot (wildcard via Cloudflare DNS-01, custom domains via HTTP-01)
+  nginx:
+    image: nginx:1.27-alpine
+    profiles: ["nginx"]
+    <<: *restart
+    environment:
+      PLATFORM_DOMAIN: ${PLATFORM_DOMAIN:?set PLATFORM_DOMAIN}
+    # Reload every 6 h so renewed certificates are served
+    command: ["/bin/sh", "-c", "(while :; do sleep 21600; nginx -s reload; done) & exec /docker-entrypoint.sh nginx -g 'daemon off;'"]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/templates:/etc/nginx/templates:ro
+      - ./nginx/snippets:/etc/nginx/snippets:ro
+      - ./nginx/conf.d-extra/cloudflare-realip.conf:/etc/nginx/conf.d/00-cloudflare-realip.conf:ro
+      - ./nginx/empty.conf:/etc/nginx/conf.d/default.conf:ro
+      - letsencrypt:/etc/letsencrypt:ro
+      - acme-webroot:/var/www/certbot:ro
+    depends_on: [server, admin, site]
+    networks: [edge]
+    logging: *logging
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1/nginx-health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  certbot:
+    image: certbot/dns-cloudflare:v3.1.0
+    profiles: ["nginx"]
+    <<: *restart
+    entrypoint: ["/bin/sh", "/opt/certbot-loop.sh"]
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL}
+      ACME_STAGING: ${ACME_STAGING:-false}
+      INFRA_TOKEN: ${INFRA_TOKEN:?set INFRA_TOKEN}
+      API_INTERNAL_URL: http://server:5000
+    volumes:
+      - ./certbot/certbot-loop.sh:/opt/certbot-loop.sh:ro
+      - ./certbot/cloudflare.ini:/etc/cloudflare/cloudflare.ini:ro
+      - letsencrypt:/etc/letsencrypt
+      - acme-webroot:/var/www/certbot
+    networks: [edge]
+    logging: *logging
+
+  # ── Edge option 2: Caddy with on-demand TLS
+  caddy:
+    image: caddy:2.8-alpine
+    profiles: ["caddy"]
+    <<: *restart
+    environment:
+      PLATFORM_DOMAIN: ${PLATFORM_DOMAIN:?set PLATFORM_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    depends_on: [server, admin, site]
+    networks: [edge]
+    logging: *logging
+
+  backup:
+    build:
+      context: ./backup
+    image: dheenex-backup:local
+    <<: *restart
+    environment:
+      DATABASE_URL: ${BACKUP_DATABASE_URL:-${DATABASE_URL}}
+      BACKUP_TIME: ${BACKUP_TIME:-02:30}
+      BACKUP_KEEP_DAILY: ${BACKUP_KEEP_DAILY:-14}
+      BACKUP_KEEP_WEEKLY: ${BACKUP_KEEP_WEEKLY:-8}
+      BACKUP_KEEP_MONTHLY: ${BACKUP_KEEP_MONTHLY:-6}
+      BACKUP_RCLONE_REMOTE: ${BACKUP_RCLONE_REMOTE:-}
+      BACKUP_UPLOADS_DIR: /uploads
+      # rclone remote "r2" (Cloudflare R2) configured from env; leave empty to keep backups on the VPS only
+      RCLONE_CONFIG_R2_TYPE: s3
+      RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+      RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${BACKUP_R2_ACCESS_KEY_ID:-}
+      RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${BACKUP_R2_SECRET_ACCESS_KEY:-}
+      RCLONE_CONFIG_R2_ENDPOINT: ${BACKUP_R2_ENDPOINT:-}
+      TZ: ${TZ:-Asia/Kolkata}
+    volumes:
+      - ${BACKUP_HOST_DIR:-./backups}:/backups
+      - uploads:/uploads:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: false
+    networks: [default]
+    logging: *logging
+
+networks:
+  default:
+  edge:
+
+volumes:
+  pgdata:
+  redisdata:
+  uploads:
+  sitecache:
+  letsencrypt:
+  acme-webroot:
+  caddydata:
+  caddyconfig:

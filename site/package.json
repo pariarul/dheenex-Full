@@ -1,0 +1,23 @@
+{
+  "name": "site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DheeneX One public website renderer: serves each organization's published CMS site on its subdomain and custom domains",
+  "scripts": {
+    "dev": "next dev -p 3100",
+    "build": "next build",
+    "start": "next start -p 3100",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.2.10",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}

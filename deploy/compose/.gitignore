@@ -1,0 +1,6 @@
+# Secrets and local data: never commit
+.env
+certbot/cloudflare.ini
+backups/
+backups-dev/
+sql/

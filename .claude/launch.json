@@ -1,0 +1,51 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "server",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd server && npm run dev"],
+      "port": 5000
+    },
+    {
+      "name": "admin",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd admin && npx next dev -p 3000"],
+      "port": 3000
+    },
+    {
+      "name": "admin-local-api",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "cd admin && set NEXT_PUBLIC_API_URL=http://localhost:5055&& npx next dev -p 3000"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "site-local-cms",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "cd site && set API_URL=http://localhost:5056&& set NEXT_PUBLIC_API_URL=http://localhost:5056&& set SITE_REVALIDATE_SECRET=local-revalidate-secret&& set SITE_SCHEME=http&& set SITE_PORT=3100&& npx next build && npx next start -p 3100"
+      ],
+      "port": 3100,
+      "url": "http://acme.localhost:3100"
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd DheeneX_web && npm run dev"],
+      "port": 3001
+    },
+    {
+      "name": "admin-local-cms",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "cd admin && set NEXT_PUBLIC_API_URL=http://localhost:5056&& npx next dev -p 3002"
+      ],
+      "port": 3002
+    }
+  ]
+}

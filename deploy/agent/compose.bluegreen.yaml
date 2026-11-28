@@ -1,0 +1,93 @@
+# One colour of the app (server, admin, site) for blue-green deploys. Used by deploy/agent/actions/*.sh as
+#
+#   COLOR_LC=blue  IMAGE_TAG=1.4.0 APP_ENV_FILE=/opt/dheenex/deploy/compose/.env \
+#     docker compose -p dheenex-blue  -f compose.bluegreen.yaml --env-file /opt/dheenex/deploy/compose/.env up -d
+#   COLOR_LC=green ...                -p dheenex-green ...
+#
+# Two colours can run side by side: each is its own compose project, joined to the main stack's networks
+# (dheenex_default for Postgres/Redis, dheenex_edge for nginx/Caddy) under colour-specific names
+# (server-blue, admin-green, …). The edge picks the live colour from the upstream file the agent writes
+# (see README.md, "Edge set-up"). Postgres, Redis, the edge and backups stay in the main stack (compose.prod.yaml).
+name: dheenex-${COLOR_LC:?set COLOR_LC to blue or green}
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "5"
+    tag: "{{.Name}}"
+
+services:
+  server:
+    image: ${IMAGE_REGISTRY:-ghcr.io/your-org}/dheenex-server:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    env_file: ${APP_ENV_FILE:?set APP_ENV_FILE}
+    environment:
+      NODE_ENV: production
+      PORT: "5000"
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+      SITE_REVALIDATE_URL: http://site-${COLOR_LC}:3100/api/revalidate
+      DEPLOY_COLOR: ${COLOR_LC}
+    volumes:
+      - uploads:/app/uploads
+    networks:
+      default:
+        aliases: [server-${COLOR_LC}]
+      edge:
+        aliases: [server-${COLOR_LC}]
+    logging: *logging
+    deploy:
+      resources:
+        limits:
+          memory: ${SERVER_MEMORY:-1536m}
+    stop_grace_period: 30s
+
+  admin:
+    image: ${IMAGE_REGISTRY:-ghcr.io/your-org}/dheenex-admin:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+    networks:
+      edge:
+        aliases: [admin-${COLOR_LC}]
+    logging: *logging
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+
+  site:
+    image: ${IMAGE_REGISTRY:-ghcr.io/your-org}/dheenex-site:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      API_URL: http://server-${COLOR_LC}:5000
+      SITE_REVALIDATE_SECRET: ${SITE_REVALIDATE_SECRET:?set SITE_REVALIDATE_SECRET}
+      SITE_SCHEME: https
+    volumes:
+      - sitecache:/app/.next/cache
+    networks:
+      edge:
+        aliases: [site-${COLOR_LC}]
+    logging: *logging
+    deploy:
+      resources:
+        limits:
+          memory: 768m
+
+# The main stack (project "dheenex") creates these
+networks:
+  default:
+    name: dheenex_default
+    external: true
+  edge:
+    name: dheenex_edge
+    external: true
+
+volumes:
+  # Uploaded files are shared by both colours
+  uploads:
+    name: dheenex_uploads
+    external: true
+  # Each colour keeps its own Next.js cache
+  sitecache:

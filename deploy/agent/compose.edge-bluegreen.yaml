@@ -1,0 +1,13 @@
+# Add to the main stack once blue-green deploys are used, so the edge reads the upstream files the agent writes:
+#
+#   docker compose -f compose.prod.yaml -f ../agent/compose.edge-bluegreen.yaml up -d nginx      (or caddy)
+#
+# The whole directory is mounted (not single files) so the agent's atomic file swap is seen inside the container.
+# The edge config must include the files: see README.md "Edge set-up".
+services:
+  nginx:
+    volumes:
+      - ${DHEENEX_AGENT_STATE:-/opt/dheenex-agent/state}/proxy:/etc/nginx/bluegreen:ro
+  caddy:
+    volumes:
+      - ${DHEENEX_AGENT_STATE:-/opt/dheenex-agent/state}/proxy:/etc/caddy/bluegreen:ro

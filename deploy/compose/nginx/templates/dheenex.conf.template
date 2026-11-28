@@ -1,0 +1,114 @@
+# DheeneX One edge routing (single VPS). Rendered by the nginx image's envsubst at start-up:
+# only variables defined in the container's environment (PLATFORM_DOMAIN) are replaced, so $host etc. stay.
+#
+#   admin.${PLATFORM_DOMAIN}, superadmin.${PLATFORM_DOMAIN}  -> admin  (portal, Super Admin)
+#   api.${PLATFORM_DOMAIN}                                   -> server (NestJS API)
+#   *.${PLATFORM_DOMAIN}                                     -> site   (tenant websites)
+#   any other host (verified custom domains)                 -> site, certificate chosen by SNI
+#
+# Certificates (deploy/compose/certbot/):
+#   /etc/letsencrypt/live/${PLATFORM_DOMAIN}/   wildcard + apex, DNS-01 via Cloudflare (init-wildcard.sh)
+#   /etc/letsencrypt/live/<custom-domain>/      HTTP-01 per verified custom domain (sync-custom-domains.sh)
+
+upstream dheenex_api   { server server:5000; keepalive 32; }
+upstream dheenex_admin { server admin:3000;  keepalive 16; }
+upstream dheenex_site  { server site:3100;   keepalive 32; }
+
+limit_req_zone $binary_remote_addr zone=api_per_ip:20m rate=30r/s;
+limit_req_status 429;
+
+map $http_upgrade $connection_upgrade {
+  default upgrade;
+  ''      '';
+}
+
+# ── Port 80: ACME challenges for custom domains, everything else to HTTPS
+server {
+  listen 80 default_server;
+  listen [::]:80 default_server;
+  server_name _;
+
+  location /.well-known/acme-challenge/ {
+    root /var/www/certbot;
+  }
+  location = /nginx-health {
+    access_log off;
+    return 200 "ok\n";
+  }
+  location / {
+    return 301 https://$host$request_uri;
+  }
+}
+
+# ── API
+server {
+  listen 443 ssl;
+  listen [::]:443 ssl;
+  http2 on;
+  server_name api.${PLATFORM_DOMAIN};
+  ssl_certificate     /etc/letsencrypt/live/${PLATFORM_DOMAIN}/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/${PLATFORM_DOMAIN}/privkey.pem;
+  include /etc/nginx/snippets/tls.conf;
+
+  # Uploads (documents, CMS images) go through the API
+  client_max_body_size 25m;
+
+  # Prometheus scrapes the server on the internal network; never expose metrics or infra hooks publicly
+  location = /metrics            { return 404; }
+  location ^~ /infra/tls/domains { return 404; }
+
+  location / {
+    limit_req zone=api_per_ip burst=60 nodelay;
+    proxy_pass http://dheenex_api;
+    include /etc/nginx/snippets/proxy.conf;
+    proxy_read_timeout 120s;
+  }
+}
+
+# ── Admin portal (organization admins and the Super Admin)
+server {
+  listen 443 ssl;
+  listen [::]:443 ssl;
+  http2 on;
+  server_name admin.${PLATFORM_DOMAIN} superadmin.${PLATFORM_DOMAIN};
+  ssl_certificate     /etc/letsencrypt/live/${PLATFORM_DOMAIN}/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/${PLATFORM_DOMAIN}/privkey.pem;
+  include /etc/nginx/snippets/tls.conf;
+
+  location /_next/static/ {
+    proxy_pass http://dheenex_admin;
+    include /etc/nginx/snippets/proxy.conf;
+    expires 365d;
+    add_header Cache-Control "public, immutable";
+  }
+  location / {
+    proxy_pass http://dheenex_admin;
+    include /etc/nginx/snippets/proxy.conf;
+  }
+}
+
+# ── Tenant websites on <slug>.${PLATFORM_DOMAIN} (and the apex, which the site app answers with 404 until
+#    the marketing site is deployed there; see deploy/README.md)
+server {
+  listen 443 ssl;
+  listen [::]:443 ssl;
+  http2 on;
+  server_name ${PLATFORM_DOMAIN} *.${PLATFORM_DOMAIN};
+  ssl_certificate     /etc/letsencrypt/live/${PLATFORM_DOMAIN}/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/${PLATFORM_DOMAIN}/privkey.pem;
+  include /etc/nginx/snippets/tls.conf;
+  include /etc/nginx/snippets/site.conf;
+}
+
+# ── Verified custom domains: certificate looked up by SNI at handshake time, so a new domain needs only
+#    its certificate (sync-custom-domains.sh), no config change or reload.
+server {
+  listen 443 ssl default_server;
+  listen [::]:443 ssl default_server;
+  http2 on;
+  server_name _;
+  ssl_certificate     /etc/letsencrypt/live/$ssl_server_name/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/$ssl_server_name/privkey.pem;
+  include /etc/nginx/snippets/tls.conf;
+  include /etc/nginx/snippets/site.conf;
+}

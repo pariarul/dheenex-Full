@@ -1,0 +1,129 @@
+# DheeneX One local stack, built from this checkout. From deploy/compose/:
+#
+#   docker compose -f compose.dev.yaml up --build
+#   docker compose -f compose.dev.yaml run --rm init        # first run only: create the schema + seed (local DB only)
+#
+#   API    http://localhost:5067   (Swagger at /api/docs)
+#   Admin  http://localhost:3017
+#   Sites  http://<slug>.localhost:3117 (tenant websites; PLATFORM_DOMAIN=localhost)
+#   DB     postgresql://dheenex:dheenex@localhost:55467/dheenex
+#
+# Everything here is throwaway: never point this file at Supabase or any shared database.
+name: dheenex-dev
+
+x-server-env: &server-env
+  NODE_ENV: production
+  PORT: "5000"
+  DATABASE_URL: postgresql://dheenex:dheenex@postgres:5432/dheenex
+  REDIS_URL: redis://redis:6379
+  JWT_SECRET: dev-only-jwt-secret-change-me-0123456789
+  JWT_REFRESH_SECRET: dev-only-refresh-secret-change-me-0123
+  DATA_ENCRYPTION_KEY: dev-only-data-key-change-me-0123456789
+  FRONTEND_URL: http://localhost:3017
+  PLATFORM_DOMAIN: localhost
+  SITE_REVALIDATE_URL: http://site:3100/api/revalidate
+  SITE_REVALIDATE_SECRET: dev-only-revalidate
+  SWAGGER_ENABLED: "true"
+  STORAGE_DRIVER: local
+  INFRA_TOKEN: dev-only-infra-token
+  METRICS_TOKEN: dev-only-metrics-token
+  LOG_LEVEL: info
+  # Mail goes nowhere locally
+  MAIL_HOST: 127.0.0.1
+  MAIL_PORT: "1"
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: dheenex
+      POSTGRES_USER: dheenex
+      POSTGRES_PASSWORD: dheenex
+    ports:
+      - "55467:5432"
+    volumes:
+      - pgdata-dev:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dheenex -d dheenex"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7.4-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # One-off: push the Prisma schema into the EMPTY local database and seed it
+  init:
+    build:
+      context: ../../server
+      target: tools
+    profiles: ["tools"]
+    environment:
+      <<: *server-env
+      ALLOW_DB_PUSH: "true"
+    command: ["init-local"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  server:
+    build:
+      context: ../../server
+      target: runtime
+    environment: *server-env
+    ports:
+      - "5067:5000"
+    volumes:
+      - uploads-dev:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  admin:
+    build:
+      context: ../../admin
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:5067
+    ports:
+      - "3017:3000"
+    depends_on: [server]
+
+  site:
+    build:
+      context: ../../site
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:5067
+    environment:
+      API_URL: http://server:5000
+      SITE_REVALIDATE_SECRET: dev-only-revalidate
+      SITE_SCHEME: http
+      SITE_PORT: "3117"
+    ports:
+      - "3117:3100"
+    depends_on: [server]
+
+  backup:
+    build:
+      context: ./backup
+    profiles: ["tools"]
+    environment:
+      DATABASE_URL: postgresql://dheenex:dheenex@postgres:5432/dheenex
+      BACKUP_KEEP_DAILY: "3"
+    volumes:
+      - ./backups-dev:/backups
+    entrypoint: ["/sbin/tini", "--"]
+    command: ["backup.sh"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata-dev:
+  uploads-dev:

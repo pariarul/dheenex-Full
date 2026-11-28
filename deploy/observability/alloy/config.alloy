@@ -1,0 +1,91 @@
+// Grafana Alloy: ships container logs to Loki (replaces Promtail, which reached end of life in 2026).
+//
+// The server writes pino JSON lines to stdout. Credentials are already redacted in the app
+// (app.module.ts: req.headers.authorization, req.headers.cookie, set-cookie -> "[redacted]"); the replace stage
+// below is a second line of defence in case a header ever reaches a log line another way.
+
+discovery.docker "containers" {
+  host = "unix:///var/run/docker.sock"
+}
+
+discovery.relabel "containers" {
+  targets = []
+
+  rule {
+    source_labels = ["__meta_docker_container_name"]
+    regex         = "/(.*)"
+    target_label  = "container"
+  }
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    target_label  = "service"
+  }
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_project"]
+    target_label  = "project"
+  }
+}
+
+loki.source.docker "containers" {
+  host          = "unix:///var/run/docker.sock"
+  targets       = discovery.docker.containers.targets
+  relabel_rules = discovery.relabel.containers.rules
+  forward_to    = [loki.process.dheenex.receiver]
+}
+
+loki.process "dheenex" {
+  // Defence in depth: mask header values that look like credentials anywhere in a line
+  stage.replace {
+    expression = "(?i)\"(?:authorization|cookie|set-cookie|x-infra-token)\"\\s*:\\s*\"([^\"]*)\""
+    replace    = "[redacted]"
+  }
+  stage.replace {
+    expression = "(?i)bearer\\s+([A-Za-z0-9._~+/=-]{8,})"
+    replace    = "[redacted]"
+  }
+
+  // API (pino): level as a label, request id and trace id as structured metadata (not labels: unbounded values)
+  stage.match {
+    selector = "{service=\"server\"}"
+
+    stage.json {
+      expressions = {
+        level    = "level",
+        req_id   = "req.id",
+        status   = "res.statusCode",
+        trace_id = "trace_id",
+        context  = "context",
+      }
+    }
+    stage.template {
+      source   = "level"
+      template = "{{ if eq .Value \"60\" }}fatal{{ else if eq .Value \"50\" }}error{{ else if eq .Value \"40\" }}warn{{ else if eq .Value \"30\" }}info{{ else if eq .Value \"20\" }}debug{{ else if eq .Value \"10\" }}trace{{ else }}{{ .Value }}{{ end }}"
+    }
+    stage.labels {
+      values = { level = "" }
+    }
+    stage.structured_metadata {
+      values = { req_id = "", trace_id = "", status = "", context = "" }
+    }
+  }
+
+  // Nginx JSON access log
+  stage.match {
+    selector = "{service=\"nginx\"}"
+
+    stage.json {
+      expressions = { status = "status", request_id = "request_id" }
+    }
+    stage.structured_metadata {
+      values = { status = "", request_id = "" }
+    }
+  }
+
+  forward_to = [loki.write.default.receiver]
+}
+
+loki.write "default" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

@@ -1,0 +1,2 @@
+# Copy to cloudflare.ini (gitignored), chmod 600. Token scope: Zone -> DNS -> Edit, on the platform zone only.
+dns_cloudflare_api_token = REPLACE_WITH_CLOUDFLARE_API_TOKEN
