@@ -1,0 +1,16 @@
+Worker Code,Full Name,Phone,Email,Gender,Date of Birth,Address,City,Work Location,Skill,Department,Joining Date,Daily Wage,Emergency Contact,Status,Aadhaar,Bank Account,Bank Name,IFSC,Notes
+,Murugan K,9000000101,,Male,12-03-1985,14 Kamarajar Street,Perambalur,Site A - Perambalur Town,Mason,,05-01-2026,950,9000000201,Active,,,Indian Bank,IDIB000P034,"Lead mason, 15 years experience"
+,Selvam R,9000000102,,Male,22-07-1990,3 Gandhi Nagar,Perambalur,Site A - Perambalur Town,Mason,,05-01-2026,900,9000000202,Active,,,State Bank of India,SBIN0000875,
+,Lakshmi P,9000000103,,Female,09-11-1994,27 Anna Nagar,Ogalur,Site A - Perambalur Town,Helper,,12-01-2026,600,9000000203,Active,,,Indian Overseas Bank,IOBA0001290,
+,Rajesh M,9000000104,,Male,30-01-1988,8 VOC Street,Ariyalur,Site B - Ariyalur Road,Electrician,,12-01-2026,1000,9000000204,Active,,,Canara Bank,CNRB0002345,Licensed wireman
+,Prakash S,9000000105,,Male,15-05-1992,51 Nehru Street,Perambalur,Site B - Ariyalur Road,Plumber,,20-01-2026,950,9000000205,Active,,,State Bank of India,SBIN0000875,
+,Anbu D,9000000106,,Male,04-09-1987,19 Periyar Nagar,Kunnam,Site B - Ariyalur Road,Carpenter,,20-01-2026,1000,9000000206,Active,,,Indian Bank,IDIB000K067,
+,Kavitha J,9000000107,,Female,18-02-1996,6 Bharathi Street,Perambalur,Site A - Perambalur Town,Helper,,02-02-2026,600,9000000207,Active,,,Canara Bank,CNRB0002345,
+,Saravanan V,9000000108,,Male,27-12-1983,33 Main Road,Veppanthattai,Site C - Trichy Highway,Painter,,02-02-2026,850,9000000208,Active,,,Indian Overseas Bank,IOBA0001290,
+,Ganesan T,9000000109,,Male,10-06-1980,2 Temple Street,Perambalur,Site C - Trichy Highway,Site Supervisor,,15-12-2025,1200,9000000209,Active,,,State Bank of India,SBIN0000875,Supervises Site C
+,Mani A,9000000110,,Male,21-08-1991,45 Market Street,Ariyalur,Site C - Trichy Highway,Welder,,16-02-2026,1050,9000000210,Active,,,Canara Bank,CNRB0002345,
+,Vijay N,9000000111,,Male,13-04-1995,12 School Street,Perambalur,Site B - Ariyalur Road,Bar Bender,,16-02-2026,900,9000000211,Active,,,Indian Bank,IDIB000P034,
+,Devi S,9000000112,,Female,29-10-1993,7 Kamaraj Nagar,Kunnam,Site C - Trichy Highway,Tile Layer,,01-03-2026,850,9000000212,Active,,,State Bank of India,SBIN0000875,
+,Karthik R,9000000113,,Male,05-01-1989,60 Bus Stand Road,Perambalur,DheeneX Office - Perambalur,Driver,,01-03-2026,800,9000000213,Active,,,Indian Overseas Bank,IOBA0001290,Material transport
+,Ramesh G,9000000114,,Male,17-07-1986,9 North Street,Ogalur,Site A - Perambalur Town,Helper,,10-01-2026,600,9000000214,Inactive,,,Indian Bank,IDIB000P034,On leave till next month
+,Suresh B,9000000115,,Male,24-03-1990,28 South Street,Ariyalur,Site B - Ariyalur Road,Painter,,10-01-2026,850,9000000215,Inactive,,,Canara Bank,CNRB0002345,Moved to another project

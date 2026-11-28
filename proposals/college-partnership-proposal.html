@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DheeneX Technologies — College Partnership Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --navy: #0b1f4d; --navy2: #132c6b; --blue: #2563eb; --sky: #e8f0ff; --ink: #0f172a; --muted: #5b6474;
+    --line: #e3e8f2; --green: #059669; --amber: #f59e0b; --soft: #f6f8fc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #dfe4ee; }
+  body { font-family: Inter, "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.5;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2, h3, h4, .display { font-family: Poppins, "Segoe UI", Arial, sans-serif; letter-spacing: -0.01em; }
+  .page { width: 210mm; height: 297mm; margin: 0 auto 8mm; background: #fff; position: relative; overflow: hidden;
+          padding: 15mm 18mm 22mm; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  @media print { html, body { background: #fff; } .page { margin: 0; } }
+
+  /* running header / footer */
+  .head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 4mm; margin-bottom: 6mm; border-bottom: 1px solid var(--line); }
+  .head img { height: 9mm; }
+  .head span { font-size: 8pt; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; font-weight: 600; }
+  .foot { position: absolute; left: 18mm; right: 18mm; bottom: 10mm; display: flex; justify-content: space-between; font-size: 8pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 3mm; }
+  .foot b { color: var(--navy); }
+
+  .eyebrow { color: var(--blue); font-weight: 700; font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 2mm; }
+  h2 { font-size: 21pt; line-height: 1.15; color: var(--navy); margin-bottom: 4mm; }
+  h3 { font-size: 12.5pt; color: var(--navy); margin-bottom: 1.5mm; }
+  p.lead { font-size: 11.5pt; color: #334155; max-width: 160mm; }
+  .muted { color: var(--muted); }
+
+  /* cover */
+  .cover { padding: 0; background: var(--navy); color: #fff; }
+  .cover .bg { position: absolute; inset: 0; background:
+      radial-gradient(120mm 120mm at 105% -5%, rgba(37,99,235,.55), transparent 60%),
+      radial-gradient(110mm 110mm at -15% 105%, rgba(37,99,235,.35), transparent 60%),
+      linear-gradient(160deg, #0b1f4d 0%, #0e2660 55%, #0a1a40 100%); }
+  .cover .grid { position: absolute; inset: 0; opacity: .08;
+      background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 12mm 12mm; }
+  .cover .mark { position: absolute; right: -28mm; top: 62mm; width: 150mm; opacity: .07; }
+  .cover .inner { position: relative; height: 100%; padding: 22mm 20mm 20mm; display: flex; flex-direction: column; }
+  .cover .logo { height: 13mm; align-self: flex-start; }
+  .cover .tag { margin-top: 44mm; display: inline-block; align-self: flex-start; padding: 1.8mm 4mm; border: 1px solid rgba(255,255,255,.35); border-radius: 20mm; font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+  .cover h1 { font-size: 40pt; line-height: 1.04; font-weight: 800; margin-top: 7mm; }
+  .cover h1 em { font-style: normal; color: #93b4ff; }
+  .cover .sub { margin-top: 6mm; font-size: 13pt; color: #cdd9f5; max-width: 150mm; }
+  .cover .pills { margin-top: 9mm; display: flex; flex-wrap: wrap; gap: 2.5mm; }
+  .cover .pills span { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); padding: 1.6mm 3.6mm; border-radius: 20mm; font-size: 9pt; }
+  .cover .meta { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6mm; padding-top: 8mm; border-top: 1px solid rgba(255,255,255,.2); }
+  .cover .meta small { display: block; font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: #93a7d6; margin-bottom: 1mm; font-weight: 600; }
+  .cover .meta div { font-size: 10.5pt; font-weight: 600; }
+  .blank { display: inline-block; min-width: 48mm; border-bottom: 1px dashed rgba(255,255,255,.55); }
+
+  /* cards & grids */
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .card { border: 1px solid var(--line); border-radius: 4mm; padding: 4.2mm 4.6mm; background: #fff; }
+  .card.soft { background: var(--soft); border-color: transparent; }
+  .card p { color: #475569; font-size: 9.6pt; }
+  .ic { width: 10mm; height: 10mm; border-radius: 3mm; background: var(--sky); color: var(--blue); display: flex; align-items: center; justify-content: center; margin-bottom: 3mm; }
+  .ic svg { width: 5.4mm; height: 5.4mm; }
+  ul.ticks { list-style: none; margin-top: 2mm; }
+  ul.ticks li { position: relative; padding-left: 5.5mm; margin: 1.2mm 0; font-size: 9.6pt; color: #334155; }
+  ul.ticks li::before { content: ""; position: absolute; left: 0; top: 1.6mm; width: 3mm; height: 3mm; border-radius: 50%;
+      background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/70% no-repeat; }
+
+  .gap-band { margin-top: 5mm; background: var(--navy); color: #fff; border-radius: 5mm; padding: 6mm 7mm; display: grid; grid-template-columns: 1.2fr 1fr; gap: 7mm; align-items: center; }
+  .gap-band h3 { color: #fff; font-size: 14pt; }
+  .gap-band p { color: #c7d4f2; font-size: 9.8pt; }
+  .gap-band .rows div { display: flex; gap: 3mm; align-items: flex-start; padding: 2mm 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 9.5pt; color: #e2e9fb; }
+  .gap-band .rows div:last-child { border: 0; }
+  .gap-band .rows b { color: #93b4ff; min-width: 26mm; font-weight: 600; }
+
+  /* programs */
+  .prog { display: grid; grid-template-columns: 12mm 1fr; gap: 4mm; padding: 2.9mm 0; border-bottom: 1px solid var(--line); }
+  .prog:last-child { border-bottom: 0; }
+  .num { width: 12mm; height: 12mm; border-radius: 3.5mm; background: var(--navy); color: #fff; font-family: Poppins, sans-serif; font-weight: 700; font-size: 12pt; display: flex; align-items: center; justify-content: center; }
+  .prog h3 { margin-bottom: .8mm; }
+  .prog p { color: #475569; font-size: 9.6pt; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.6mm; margin-top: 1.6mm; }
+  .chips span { font-size: 8pt; font-weight: 600; color: var(--navy2); background: var(--sky); padding: .8mm 2.6mm; border-radius: 10mm; }
+
+  /* fee table */
+  table.fees { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 9.4pt; border: 1px solid var(--line); border-radius: 4mm; overflow: hidden; }
+  table.fees th { background: var(--navy); color: #fff; text-align: left; font-weight: 600; padding: 2.6mm 3.5mm; font-size: 8.6pt; letter-spacing: .03em; }
+  table.fees td { padding: 1.7mm 3.5mm; border-top: 1px solid var(--line); vertical-align: top; }
+  table.fees tr:nth-child(even) td { background: #fafbfe; }
+  table.fees td:nth-child(2) { white-space: nowrap; }
+  table.fees td.price { font-weight: 700; color: var(--navy); white-space: nowrap; text-align: right; }
+  table.fees th.r { text-align: right; }
+  table.fees td small { display: block; color: var(--muted); font-size: 7.7pt; }
+  .cat { font-size: 7.6pt; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
+  .star { display: inline-block; margin-left: 1.5mm; font-size: 7pt; font-weight: 700; color: #fff; background: var(--amber); border-radius: 10mm; padding: .3mm 1.8mm; vertical-align: 1px; }
+  .note { margin-top: 4mm; display: flex; gap: 3mm; align-items: flex-start; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: 3.5mm; padding: 3.5mm 4.5mm; font-size: 9.3pt; }
+  .note svg { flex: none; width: 5mm; height: 5mm; margin-top: .3mm; }
+
+  /* platform */
+  .modules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.2mm; margin-top: 5mm; }
+  .mod { border: 1px solid var(--line); border-radius: 3.5mm; padding: 3.6mm 4mm; }
+  .mod h4 { font-size: 10pt; color: var(--navy); margin-bottom: .6mm; display: flex; align-items: center; gap: 2mm; }
+  .mod h4 i { width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--blue); display: inline-block; }
+  .mod p { font-size: 8.8pt; color: #5b6474; line-height: 1.4; }
+  .roles { margin-top: 6mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+  .role { background: var(--soft); border-radius: 3.5mm; padding: 3.5mm; }
+  .role b { display: block; font-family: Poppins, sans-serif; color: var(--navy); font-size: 9.8pt; margin-bottom: .6mm; }
+  .role span { font-size: 8.5pt; color: #5b6474; line-height: 1.35; display: block; }
+
+  /* timeline */
+  .steps { position: relative; margin-top: 6mm; }
+  .steps::before { content: ""; position: absolute; left: 6mm; top: 4mm; bottom: 4mm; width: .6mm; background: linear-gradient(var(--blue), #93b4ff); }
+  .step { position: relative; display: grid; grid-template-columns: 12mm 1fr auto; gap: 5mm; align-items: start; padding: 2.8mm 0; }
+  .step .dot { width: 12mm; height: 12mm; border-radius: 50%; background: #fff; border: .7mm solid var(--blue); color: var(--blue); font-weight: 700; font-family: Poppins, sans-serif; display: flex; align-items: center; justify-content: center; z-index: 1; position: relative; }
+  .step h3 { font-size: 11.5pt; margin-bottom: .4mm; }
+  .step p { color: #475569; font-size: 9.4pt; }
+  .step .when { font-size: 8pt; font-weight: 700; color: var(--navy2); background: var(--sky); border-radius: 10mm; padding: 1mm 3mm; white-space: nowrap; margin-top: 1mm; }
+
+  .benefits { margin-top: 6mm; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .benefit { display: flex; gap: 3.5mm; align-items: flex-start; }
+  .benefit .ic { flex: none; margin: 0; }
+  .benefit b { display: block; color: var(--navy); font-family: Poppins, sans-serif; font-size: 10pt; }
+  .benefit span { font-size: 9pt; color: #5b6474; }
+
+  /* closing */
+  .cta { background: linear-gradient(135deg, var(--navy), #1d3f9a); color: #fff; border-radius: 5mm; padding: 8mm; position: relative; overflow: hidden; }
+  .cta h2 { color: #fff; font-size: 20pt; }
+  .cta p { color: #cdd9f5; max-width: 120mm; }
+  .cta .contact { margin-top: 6mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .cta .contact div { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); border-radius: 3.5mm; padding: 3.5mm 4mm; }
+  .cta .contact small { display: block; font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: #93a7d6; font-weight: 600; margin-bottom: .8mm; }
+  .cta .contact b { font-size: 10pt; font-weight: 600; }
+  .cta img.mark { position: absolute; right: -10mm; bottom: -14mm; width: 60mm; opacity: .1; }
+  .sign { margin-top: 8mm; display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; }
+  .sign .box h4 { font-size: 10pt; color: var(--navy); margin-bottom: 9mm; }
+  .sign .line { border-bottom: 1px solid #94a3b8; height: 9mm; }
+  .sign .lbl { font-size: 8.2pt; color: var(--muted); margin-top: 1.2mm; margin-bottom: 3mm; }
+  .terms { margin-top: 7mm; font-size: 8.6pt; color: #5b6474; }
+  .terms li { margin: 1mm 0 1mm 4.5mm; }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. COVER ============ -->
+<section class="page cover">
+  <div class="bg"></div><div class="grid"></div>
+  <img class="mark" src="assets/dheenex-technology-icon-white.png" alt="">
+  <div class="inner">
+    <img class="logo" src="assets/dheenex-technology-logo-white.png" alt="DheeneX Technologies">
+    <span class="tag">Campus Partnership Proposal · 2026–27</span>
+    <h1>Making every student<br><em>industry-ready</em><br>from campus.</h1>
+    <p class="sub">Certification courses, internships, placement training, workshops and a complete digital campus platform, delivered by a working software company.</p>
+    <div class="pills">
+      <span>Value-added courses</span><span>Live-project internships</span><span>Placement training</span><span>Workshops &amp; hackathons</span><span>DheeneX One Campus</span>
+    </div>
+    <div class="meta">
+      <div><small>Prepared for</small><span class="blank">&nbsp;</span><br><span style="font-size:8.5pt;color:#93a7d6;font-weight:500">College name</span></div>
+      <div><small>Prepared by</small>DheeneX Technologies<br><span style="font-size:8.5pt;color:#93a7d6;font-weight:500">Perambalur, Tamil Nadu</span></div>
+      <div><small>Date</small>November 2026<br><span style="font-size:8.5pt;color:#93a7d6;font-weight:500">Valid for 60 days</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. WHY PARTNER ============ -->
+<section class="page">
+  <div class="head"><img src="assets/dheenex-technology-logo.png" alt="DheeneX"><span>Campus Partnership Proposal</span></div>
+
+  <div class="eyebrow">Why this partnership</div>
+  <h2>Degrees open the door.<br>Skills get the job.</h2>
+  <p class="lead">Recruiters now expect freshers to build, deploy and explain real software from day one. DheeneX Technologies builds websites, mobile apps and SaaS products for clients every day. We bring that same work to your campus, so students learn the tools companies actually use, guided by people who use them.</p>
+
+  <div class="gap-band">
+    <div>
+      <h3>The gap we close</h3>
+      <p>Most students finish their degree with theory but few finished projects, little interview practice and no exposure to how a software team works. We fix that inside the academic year, on your campus or online.</p>
+    </div>
+    <div class="rows">
+      <div><b>Before</b>Syllabus knowledge, no portfolio</div>
+      <div><b>With DheeneX</b>Live projects on GitHub, deployed apps</div>
+      <div><b>Before</b>Fear of coding rounds</div>
+      <div><b>With DheeneX</b>DSA practice, mock tests &amp; interviews</div>
+    </div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:6mm">Who we are</div>
+  <div class="g3">
+    <div class="card soft">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+      <h3>A working software company</h3>
+      <p>Custom websites, e-commerce, CRM, mobile apps, cloud and AI solutions for businesses across India.</p>
+    </div>
+    <div class="card soft">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
+      <h3>Trainers who ship code</h3>
+      <p>Sessions are led by developers who build client projects, not by trainers reading slides.</p>
+    </div>
+    <div class="card soft">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+      <h3>Our own campus platform</h3>
+      <p>We built DheeneX One, the platform that runs student records, attendance, tests and placements.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:4mm">
+    <h3>What your college gains</h3>
+    <div class="g2" style="gap:0 6mm">
+      <ul class="ticks"><li>Better placement readiness and coding-round results</li><li>Value-added certificate courses for every department</li><li>Industry tie-up with a software company</li></ul>
+      <ul class="ticks"><li>Attendance and assessment reports per programme</li><li>One digital platform for students, staff and parents</li><li>On-campus, online or hybrid delivery</li></ul>
+    </div>
+  </div>
+
+  <div class="foot"><span><b>DheeneX Technologies</b> · contact@dheenex.com · +91 93614 30865</span><span>02</span></div>
+</section>
+
+<!-- ============ 3. PROGRAMS ============ -->
+<section class="page">
+  <div class="head"><img src="assets/dheenex-technology-logo.png" alt="DheeneX"><span>Campus Partnership Proposal</span></div>
+  <div class="eyebrow">What we offer</div>
+  <h2>Six programmes. Pick one,<br>or run them all together.</h2>
+  <p class="lead" style="margin-bottom:3mm">Each programme can run on its own or as part of a full-year plan for your college.</p>
+
+  <div class="prog">
+    <div class="num">01</div>
+    <div>
+      <h3>Value-added certification courses</h3>
+      <p>Job-focused courses from 6 weeks to 4 months, taught with hands-on labs and a final project. Every student who completes earns a DheeneX certificate.</p>
+      <div class="chips"><span>MERN Full Stack</span><span>Java</span><span>Python</span><span>Next.js</span><span>NestJS</span><span>React Native</span><span>DSA</span><span>Spring Boot</span><span>Django</span></div>
+    </div>
+  </div>
+  <div class="prog">
+    <div class="num">02</div>
+    <div>
+      <h3>Internships on live projects</h3>
+      <p>Students join a real project team, get tasks and code reviews from mentors, and finish with an internship certificate and a project they can show recruiters.</p>
+      <div class="chips"><span>Mentor reviews</span><span>Git &amp; GitHub</span><span>Internship certificate</span><span>Project report</span></div>
+    </div>
+  </div>
+  <div class="prog">
+    <div class="num">03</div>
+    <div>
+      <h3>Placement training</h3>
+      <p>Data structures and algorithms, aptitude, coding tests on our platform, resume and GitHub profile building, and mock technical and HR interviews.</p>
+      <div class="chips"><span>DSA</span><span>Aptitude</span><span>MCQ &amp; coding tests</span><span>Mock interviews</span><span>Resume review</span></div>
+    </div>
+  </div>
+  <div class="prog">
+    <div class="num">04</div>
+    <div>
+      <h3>Workshops, seminars &amp; hackathons</h3>
+      <p>One-day and two-day hands-on workshops, guest lectures on current technology, and campus hackathons for symposiums and department events.</p>
+      <div class="chips"><span>Web development</span><span>App development</span><span>AI tools</span><span>Cloud &amp; deployment</span><span>Hackathons</span></div>
+    </div>
+  </div>
+  <div class="prog">
+    <div class="num">05</div>
+    <div>
+      <h3>DheeneX One Campus platform</h3>
+      <p>One cloud platform for student records, timetable, attendance, results, fees, library, certificates, placements and online tests, with portals for students, staff and parents.</p>
+      <div class="chips"><span>Student &amp; parent portal</span><span>Face attendance</span><span>Online exams</span><span>Placements</span></div>
+    </div>
+  </div>
+  <div class="prog">
+    <div class="num">06</div>
+    <div>
+      <h3>College website &amp; app development</h3>
+      <p>A modern, fast, SEO-friendly college website and mobile app that your staff can update themselves, built and maintained by our team.</p>
+      <div class="chips"><span>Website</span><span>Mobile app</span><span>Admissions enquiry</span><span>Maintenance</span></div>
+    </div>
+  </div>
+
+  <div class="foot"><span><b>DheeneX Technologies</b> · contact@dheenex.com · +91 93614 30865</span><span>03</span></div>
+</section>
+
+<!-- ============ 4. COURSES & FEES ============ -->
+<section class="page">
+  <div class="head"><img src="assets/dheenex-technology-logo.png" alt="DheeneX"><span>Campus Partnership Proposal</span></div>
+  <div class="eyebrow">Course catalogue</div>
+  <h2>Courses &amp; fees per student</h2>
+  <p class="lead" style="margin-bottom:4mm">Every course includes hands-on labs, a final project, mentor support and a certificate on completion.</p>
+
+  <table class="fees">
+    <thead><tr><th>Course &amp; what students learn</th><th style="width:22mm">Duration</th><th class="r" style="width:24mm">Fee</th></tr></thead>
+    <tbody>
+      <tr><td><b>Full Stack Development (MERN)</b><span class="star">MOST POPULAR</span><small><span class="cat">Full Stack</span> · MongoDB, Express, React, Node.js · REST APIs &amp; auth · live projects + deployment · internship</small></td><td>4 months</td><td class="price">₹6,999</td></tr>
+      <tr><td><b>Java Programming</b><small><span class="cat">Programming</span> · Core Java &amp; OOP · collections &amp; exceptions · JDBC &amp; mini projects</small></td><td>2 months</td><td class="price">₹4,000</td></tr>
+      <tr><td><b>Python Programming</b><small><span class="cat">Programming</span> · Basics to advanced · file handling &amp; libraries · mini projects</small></td><td>2 months</td><td class="price">₹4,000</td></tr>
+      <tr><td><b>Data Structures &amp; Algorithms (DSA)</b><small><span class="cat">Programming</span> · Arrays, linked lists, trees, graphs · sorting, searching &amp; DP · interview problems</small></td><td>2 months</td><td class="price">₹3,999</td></tr>
+      <tr><td><b>Next.js Development</b><small><span class="cat">Frontend</span> · React + Next.js App Router · server components &amp; API routes · SEO, auth &amp; deployment</small></td><td>2 months</td><td class="price">₹4,999</td></tr>
+      <tr><td><b>React Frontend Development</b><small><span class="cat">Frontend</span> · HTML, CSS &amp; JavaScript · React hooks &amp; routing · responsive UI projects</small></td><td>6 weeks</td><td class="price">₹3,999</td></tr>
+      <tr><td><b>NestJS Backend Development</b><small><span class="cat">Backend</span> · TypeScript &amp; NestJS · REST APIs, Prisma &amp; PostgreSQL · JWT auth &amp; testing</small></td><td>2 months</td><td class="price">₹4,999</td></tr>
+      <tr><td><b>Spring Boot Development</b><small><span class="cat">Backend</span> · Spring Boot &amp; Data JPA · REST APIs &amp; Spring Security · MySQL &amp; microservices basics</small></td><td>3 months</td><td class="price">₹5,999</td></tr>
+      <tr><td><b>Django Web Development</b><small><span class="cat">Backend</span> · Models, views &amp; templates · Django REST Framework · auth &amp; deployment</small></td><td>2 months</td><td class="price">₹4,999</td></tr>
+      <tr><td><b>React Native App Development</b><small><span class="cat">Mobile</span> · React Native &amp; Expo · navigation, state &amp; APIs · Android &amp; iOS app project</small></td><td>2.5 months</td><td class="price">₹5,999</td></tr>
+      <tr><td><b>Flutter App Development</b><small><span class="cat">Mobile</span> · Dart &amp; Flutter widgets · Firebase integration · Android &amp; iOS app project</small></td><td>2 months</td><td class="price">₹4,999</td></tr>
+      <tr><td><b>UI/UX Design</b><small><span class="cat">Design</span> · Design principles · Figma wireframes &amp; prototypes · portfolio case study</small></td><td>6 weeks</td><td class="price">₹2,999</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+    <div><b>Special pricing for college batches.</b> Group fees for full classes and department-wide batches, with flexible schedules around your academic calendar. Contact us for a quote for your college.</div>
+  </div>
+
+  <div class="foot"><span><b>DheeneX Technologies</b> · contact@dheenex.com · +91 93614 30865</span><span>04</span></div>
+</section>
+
+<!-- ============ 5. PLATFORM ============ -->
+<section class="page">
+  <div class="head"><img src="assets/dheenex-technology-logo.png" alt="DheeneX"><span>Campus Partnership Proposal</span></div>
+  <div class="eyebrow">DheeneX One Campus</div>
+  <h2>Your whole campus,<br>on one platform.</h2>
+  <p class="lead">DheeneX One is our cloud platform for colleges. Records, classes, exams, fees and placements live in one place, each person sees only what their role allows, and your college's data is kept separate from every other organisation.</p>
+
+  <div class="modules">
+    <div class="mod"><h4><i></i>Student records</h4><p>Profiles, departments, classes, batches and documents for every student.</p></div>
+    <div class="mod"><h4><i></i>Timetable</h4><p>Class timetables for students and staff, always up to date.</p></div>
+    <div class="mod"><h4><i></i>Attendance</h4><p>Class attendance by staff, including face-recognition attendance.</p></div>
+    <div class="mod"><h4><i></i>Exams &amp; results</h4><p>Exam results published to students and parents online.</p></div>
+    <div class="mod"><h4><i></i>MCQ &amp; coding tests</h4><p>Online placement tests with automatic code evaluation.</p></div>
+    <div class="mod"><h4><i></i>Learning (LMS)</h4><p>Courses, lessons and course certificates for every learner.</p></div>
+    <div class="mod"><h4><i></i>Fees</h4><p>Fee details and payment status for students and parents.</p></div>
+    <div class="mod"><h4><i></i>Library</h4><p>Books issued, due dates and history for each student.</p></div>
+    <div class="mod"><h4><i></i>Certificates</h4><p>Certificates that students can view and download.</p></div>
+    <div class="mod"><h4><i></i>Placements</h4><p>Drives and opportunities shared with eligible students.</p></div>
+    <div class="mod"><h4><i></i>College website</h4><p>Your own website, managed from the same admin.</p></div>
+    <div class="mod"><h4><i></i>Reports</h4><p>Attendance, results and activity reports for audits.</p></div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:8mm">A portal for every role</div>
+  <div class="roles">
+    <div class="role"><b>Management</b><span>Full view of departments, staff, students and reports.</span></div>
+    <div class="role"><b>College staff</b><span>Mark attendance, publish results, run tests.</span></div>
+    <div class="role"><b>Students</b><span>Timetable, attendance, results, courses, placements.</span></div>
+    <div class="role"><b>Parents</b><span>Their child's attendance, results, fees and certificates.</span></div>
+  </div>
+
+  <div class="card soft" style="margin-top:6mm; display:flex; gap:5mm; align-items:center;">
+    <div class="ic" style="margin:0;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+    <p style="font-size:9.6pt;color:#334155"><b style="color:var(--navy)">Secure by design.</b> Role-based access, separate data per organisation, sign-in protection and a full activity log of every change. Works in any browser and on mobile.</p>
+  </div>
+
+  <div class="foot"><span><b>DheeneX Technologies</b> · contact@dheenex.com · +91 93614 30865</span><span>05</span></div>
+</section>
+
+<!-- ============ 6. HOW IT WORKS ============ -->
+<section class="page">
+  <div class="head"><img src="assets/dheenex-technology-logo.png" alt="DheeneX"><span>Campus Partnership Proposal</span></div>
+  <div class="eyebrow">How it works</div>
+  <h2>From MoU to placements<br>in five clear steps.</h2>
+
+  <div class="steps">
+    <div class="step"><div class="dot">1</div><div><h3>Meeting &amp; needs assessment</h3><p>We meet the principal, HODs and placement officer to understand departments, student strength and goals.</p></div><span class="when">Week 1</span></div>
+    <div class="step"><div class="dot">2</div><div><h3>MoU &amp; academic-year plan</h3><p>We sign an MoU and agree on courses, workshops and internships for each department, scheduled around your calendar.</p></div><span class="when">Week 2</span></div>
+    <div class="step"><div class="dot">3</div><div><h3>Platform setup &amp; onboarding</h3><p>DheeneX One is set up for your college: departments, staff and students are added, and staff are trained to use it.</p></div><span class="when">Weeks 2–3</span></div>
+    <div class="step"><div class="dot">4</div><div><h3>Training, projects &amp; tests</h3><p>Courses and workshops run on campus or online. Students build projects, take tests on the platform and track their progress.</p></div><span class="when">Semester</span></div>
+    <div class="step"><div class="dot">5</div><div><h3>Certificates, reports &amp; placement support</h3><p>Students receive certificates. The college receives attendance, assessment and outcome reports, and placement training continues.</p></div><span class="when">Ongoing</span></div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:8mm">What the college receives</div>
+  <div class="benefits">
+    <div class="benefit"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div><div><b>MoU &amp; industry tie-up</b><span>A formal partnership with a software company.</span></div></div>
+    <div class="benefit"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><div><b>Programme reports</b><span>Attendance, test scores and outcomes per batch.</span></div></div>
+    <div class="benefit"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5"/></svg></div><div><b>Student certificates</b><span>Course, workshop and internship certificates.</span></div></div>
+    <div class="benefit"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div><b>Event &amp; activity records</b><span>Photos and reports useful for accreditation files.</span></div></div>
+    <div class="benefit"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg></div><div><b>Dedicated coordinator</b><span>One contact person for your college.</span></div></div>
+    <div class="benefit"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div><b>Support all year</b><span>Help by phone, WhatsApp and email.</span></div></div>
+  </div>
+
+  <div class="foot"><span><b>DheeneX Technologies</b> · contact@dheenex.com · +91 93614 30865</span><span>06</span></div>
+</section>
+
+<!-- ============ 7. NEXT STEPS & ACCEPTANCE ============ -->
+<section class="page">
+  <div class="head"><img src="assets/dheenex-technology-logo.png" alt="DheeneX"><span>Campus Partnership Proposal</span></div>
+
+  <div class="cta">
+    <img class="mark" src="assets/dheenex-technology-icon-white.png" alt="">
+    <div class="eyebrow" style="color:#93b4ff">Next steps</div>
+    <h2>Let's build your campus's<br>first industry-ready batch.</h2>
+    <p>Book a free 30-minute meeting or a demo of DheeneX One. We will share a programme plan and a quote made for your college.</p>
+    <div class="contact">
+      <div><small>Phone / WhatsApp</small><b>+91 93614 30865</b></div>
+      <div><small>Email</small><b>contact@dheenex.com</b></div>
+      <div><small>Office</small><b style="font-size:8.8pt">1/291, Anna Nagar, Ogalur, Perambalur Dt, TN 621108</b></div>
+    </div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:9mm">Programmes selected</div>
+  <div class="g3" style="gap:2.5mm 4mm">
+    <div style="font-size:9.6pt">☐ Certification courses</div>
+    <div style="font-size:9.6pt">☐ Internships</div>
+    <div style="font-size:9.6pt">☐ Placement training</div>
+    <div style="font-size:9.6pt">☐ Workshops &amp; hackathons</div>
+    <div style="font-size:9.6pt">☐ DheeneX One Campus</div>
+    <div style="font-size:9.6pt">☐ College website &amp; app</div>
+  </div>
+
+  <ul class="terms">
+    <li>Fees are per student unless stated and may change for group batches agreed in the MoU.</li>
+    <li>Final schedules, batch sizes and venues are agreed with the college before each programme starts.</li>
+    <li>This proposal is valid for 60 days from the date on the cover.</li>
+  </ul>
+
+  <div class="eyebrow" style="margin-top:8mm">Acceptance</div>
+  <div class="sign">
+    <div class="box">
+      <h4>For the college</h4>
+      <div class="line"></div><div class="lbl">Name &amp; designation</div>
+      <div class="line"></div><div class="lbl">Signature, seal &amp; date</div>
+    </div>
+    <div class="box">
+      <h4>For DheeneX Technologies</h4>
+      <div class="line"></div><div class="lbl">Name &amp; designation</div>
+      <div class="line"></div><div class="lbl">Signature &amp; date</div>
+    </div>
+  </div>
+
+  <div class="foot"><span><b>DheeneX Technologies</b> · contact@dheenex.com · +91 93614 30865</span><span>07</span></div>
+</section>
+
+</body>
+</html>
