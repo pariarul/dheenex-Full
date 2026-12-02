@@ -2,6 +2,18 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "server-test",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd server && npx nest build && set PORT=5001&& set SCHEDULER=off&& set CORS_EXTRA_ORIGINS=http://localhost:3001,http://localhost:3002&& node --no-node-snapshot dist/main"],
+      "port": 5001
+    },
+    {
+      "name": "admin-test",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd admin && set NEXT_PUBLIC_API_URL=http://localhost:5001&& npx next dev -p 3002"],
+      "port": 3002
+    },
+    {
       "name": "server",
       "runtimeExecutable": "cmd",
       "runtimeArgs": ["/c", "cd server && npm run dev"],

@@ -93,9 +93,49 @@ Some code must see all organizations: sign-in lookups, platform pages, and the p
 | CAMPUS | College ERP: colleges, classes, staff, students | Built |
 | ERP | Workforce (workers); inventory, purchase, sales, accounts to come | Partly built |
 | CMS | Website builder: pages, sections, images, menus, published on the organization's domains | Built (phase 3) |
+| MANUFACTURING | General and textile production: BOMs, workflows, production orders, job cards, quality inspections | Built (see below) |
 | AUTOMATION | Workflow automation | Listed, not built |
 | AI | AI assistant | Listed, not built |
 | DEVELOPER | API keys, webhooks, integrations | Listed, not built |
+
+## Manufacturing
+
+One module for General and Textile manufacturers, inside Dheenex One (it replaces the separate "Dheenex Manufacturing OS"
+project, which was dropped). It reuses what the platform already has instead of copying it:
+
+| Uses | From | For |
+|---|---|---|
+| Items, units, warehouses, stock ledger | ERP inventory (`server/src/erp/inventory.service.ts`) | Raw materials and finished goods. Every material issue, return and finished-goods receipt is an `erp_stock_movements` row (`refType = PRODUCTION`) in the same transaction as the order change. |
+| Accounts | ERP accounting | Issue: Dr Work in progress / Cr Inventory. Completion: Dr Inventory / Cr Work in progress (rounding or a total loss to Inventory adjustments). The WIP account (code 1250–1254) is created the first time it is needed. The Inventory account always equals the stock value. |
+| Departments | HRMS | Each workflow stage belongs to a department; set-up creates missing ones by name. |
+| Workers | Worker Management | Job cards are assigned to workers (WRK-0001…). |
+| Numbering | ERP sequences | `MO/26-27/00001` (production orders), `QC/26-27/00001` (inspections), per organization and financial year. |
+
+**Code:** `server/src/manufacturing/` (presets, service, quality service, controller); admin pages **Production**
+(`/dashboard/manufacturing`: overview, production orders, shop floor, bills of materials, workflows & set-up) and
+**Quality Control** (`/dashboard/quality`: inspections, checklists).
+
+**Access:** plan module `MANUFACTURING`; matrix areas **Production** and **Quality Control** (Admin by default;
+Team Lead / Supervisor may view and run job cards, and view and record inspections). A Super Admin switches the module
+on per organization (Platform → Organizations); the Complete Enterprise starter plan includes it for new plans.
+
+**Flow:** set-up from a preset (General: fabrication and assembly workflows; Textile: woven, knitted, job dyeing,
+processing, filtered by the processes chosen) → BOM per finished item (with wastage %) → production order (draft,
+material requirement from the BOM) → release (one job card per stage) → issue materials (from the raw-material
+store) → job cards: assign, start, pause, resume, complete with good/rejected quantity, rework (a stage can start only
+after the one before; QC stages need a passed in-process inspection) → final inspection (required by default) →
+receive finished goods into the FG store at material cost → completed. Cancelling returns issued materials at cost.
+
+**Tables:** 11 `mfg_*` tables in `server/prisma/pending-manufacturing.sql` (additive only), **applied to Supabase on
+2026-12-03**. Not yet covered by `pending-rls.sql` (row-level security stays off by default).
+
+**Tested:** `src/manufacturing/presets.spec.ts` (quality rules, presets) and `manufacturing-db.spec.ts` on PGlite with
+two organizations: full order cycle with balanced books, return and cancel, and isolation (9 tests). The admin pages
+type-check and build; they have not been clicked through against live data yet.
+
+**Not done yet:** a worker-facing mobile screen for job cards, linking orders to sales orders in the UI, labour and
+overhead costing, machine/loom tracking, textile roll and lot tracking, Excel import of BOMs, and production reports
+in Reports.
 
 ## CMS & website builder (phase 3)
 
