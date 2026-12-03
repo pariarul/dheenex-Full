@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DheeneX courses and internship posters v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  body { font-family: Inter, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  .P { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--bg); color: var(--fg); }
+  .abs { position: absolute; }
+  .pp { font-family: Poppins, sans-serif; }
+  .logo { left: 64px; top: 58px; height: 60px; }
+  .tagtop { right: 64px; top: 66px; font: 800 20px Poppins; letter-spacing: .14em; text-transform: uppercase; padding: 12px 22px; border-radius: 30px; border: 2.5px solid var(--a); color: var(--a); }
+  svg.ill { position: absolute; }
+  .foot { left: 0; right: 0; bottom: 0; height: 176px; display: flex; align-items: center; justify-content: space-between; padding: 0 64px; }
+  .foot small { display: block; font: 600 21px Inter; opacity: .85; }
+  .foot b { display: block; font: 900 46px Poppins; letter-spacing: .01em; }
+  .btn { font: 900 30px Poppins; padding: 26px 40px; border-radius: 22px; }
+
+  /* ═════ C1 · navy / yellow / white ═════ */
+  .c1 { --bg: #0b1f4d; --fg: #fff; --a: #ffc727; }
+  .c1 .dots { position: absolute; width: 260px; height: 200px; background-image: radial-gradient(rgba(255,199,39,.6) 3px, transparent 3.5px); background-size: 28px 28px; }
+  .c1 h1 { left: 64px; top: 158px; font: 900 100px/.97 Poppins; letter-spacing: -.04em; }
+  .c1 h1 span { color: var(--a); display: block; }
+  .c1 .sub { left: 64px; top: 474px; width: 470px; font: 500 27px/1.4 Inter; color: rgba(255,255,255,.85); }
+  .c1 .list { left: 64px; top: 618px; width: 520px; display: grid; gap: 14px; }
+  .c1 .row { display: flex; justify-content: space-between; align-items: center; border-radius: 20px; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.14); padding: 12px 22px; font: 700 25px Poppins; }
+  .c1 .row b { color: var(--a); font-weight: 900; }
+  .c1 .row small { font: 600 17px Inter; color: rgba(255,255,255,.65); margin-left: 10px; }
+  .c1 .row.hot { background: var(--a); color: var(--bg); border-color: var(--a); }
+  .c1 .row.hot b { color: var(--bg); }
+  .c1 .row.hot small { color: rgba(11,31,77,.7); }
+  .c1 .more { left: 64px; top: 1104px; width: 540px; font: 600 20px Inter; color: rgba(255,255,255,.7); }
+  .c1 .sticker { right: 80px; top: 900px; width: 210px; height: 210px; border-radius: 50%; background: var(--a); color: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-10deg); border: 7px solid #fff; }
+  .c1 .sticker small { font: 800 18px Poppins; letter-spacing: .12em; }
+  .c1 .sticker b { font: 900 50px Poppins; line-height: 1; }
+  .c1 .sticker em { font: 700 16px Inter; font-style: normal; }
+  .c1 .foot { background: #fff; color: var(--bg); }
+  .c1 .btn { background: var(--a); color: var(--bg); }
+
+  /* ═════ C2 · white / blue / coral ═════ */
+  .c2 { --bg: #ffffff; --fg: #0f1b4d; --a: #1d4ed8; --b: #ff6b4a; }
+  .c2 .band { left: 0; right: 0; top: 0; height: 700px; background: var(--a); border-radius: 0 0 50% 50% / 0 0 90px 90px; }
+  .c2 .tagtop { border-color: #fff; color: #fff; }
+  .c2 h1 { left: 0; right: 0; top: 170px; text-align: center; font: 900 98px/1 Poppins; letter-spacing: -.035em; color: #fff; }
+  .c2 h1 span { color: var(--b); }
+  .c2 .sub { left: 0; right: 0; top: 388px; text-align: center; font: 500 27px Inter; color: rgba(255,255,255,.9); }
+  .c2 .grid { left: 56px; right: 56px; top: 812px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .c2 .cell { border-radius: 22px; border: 2.5px solid #e3e9fb; padding: 16px 18px; display: flex; justify-content: space-between; align-items: baseline; }
+  .c2 .cell span { font: 700 22px Poppins; }
+  .c2 .cell b { font: 900 26px Poppins; color: var(--a); }
+  .c2 .cell.hot { background: var(--b); border-color: var(--b); color: #fff; }
+  .c2 .cell.hot b { color: #fff; }
+  .c2 .perks { left: 56px; right: 56px; top: 1060px; display: flex; justify-content: center; gap: 14px; }
+  .c2 .perks span { font: 700 20px Inter; color: var(--a); background: #eef3ff; border-radius: 30px; padding: 11px 20px; }
+  .c2 .foot { background: var(--fg); color: #fff; }
+  .c2 .btn { background: var(--b); color: #fff; }
+
+  /* ═════ I1 · black / lime / white ═════ */
+  .i1 { --bg: #0e0e0e; --fg: #fff; --a: #c6f432; }
+  .i1 .big { left: 54px; top: 168px; font: 900 150px/.9 Poppins; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 3px var(--a); }
+  .i1 h2 { left: 60px; top: 318px; font: 900 76px/1 Poppins; letter-spacing: -.03em; }
+  .i1 h2 span { background: var(--a); color: var(--bg); padding: 0 14px; }
+  .i1 .sub { left: 64px; top: 430px; width: 520px; font: 500 26px/1.4 Inter; color: rgba(255,255,255,.8); }
+  .i1 .gets { left: 64px; top: 610px; width: 470px; display: grid; gap: 18px; }
+  .i1 .gets div { display: flex; gap: 16px; align-items: center; font: 700 26px Poppins; }
+  .i1 .gets i { font-style: normal; width: 46px; height: 46px; border-radius: 14px; background: var(--a); color: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; flex: none; }
+  .i1 .doms { left: 64px; right: 64px; top: 1010px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .i1 .doms span { font: 700 21px Inter; border: 2px solid rgba(255,255,255,.3); border-radius: 30px; padding: 10px 20px; }
+  .i1 .foot { background: var(--a); color: var(--bg); }
+  .i1 .btn { background: var(--bg); color: var(--a); }
+
+  /* ═════ I2 · teal / cream / orange ═════ */
+  .i2 { --bg: #fff7e6; --fg: #0f3f3a; --a: #0f766e; --b: #f97316; }
+  .i2 .blob { left: 600px; top: 300px; width: 580px; height: 580px; border-radius: 50%; background: var(--a); }
+  .i2 .tagtop { border-color: var(--b); color: var(--b); background: #fff7e6; }
+  .i2 h1 { left: 64px; top: 170px; font: 900 88px/1 Poppins; letter-spacing: -.035em; color: var(--a); }
+  .i2 h1 span { color: var(--b); display: block; }
+  .i2 .sub { left: 64px; top: 380px; width: 500px; font: 500 26px/1.45 Inter; color: #3b5b57; }
+  .i2 .path { left: 64px; right: 64px; top: 820px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .i2 .st { position: relative; background: #fff; border-radius: 26px; padding: 22px 20px; border: 3px solid var(--a); }
+  .i2 .st .n { width: 54px; height: 54px; border-radius: 50%; background: var(--b); color: #fff; display: flex; align-items: center; justify-content: center; font: 900 24px Poppins; }
+  .i2 .st b { display: block; margin-top: 12px; font: 800 26px Poppins; color: var(--a); }
+  .i2 .st span { display: block; margin-top: 4px; font: 600 18px/1.3 Inter; color: #3b5b57; }
+  .i2 .st:not(:last-child)::after { content: "→"; position: absolute; right: -19px; top: 34px; font: 900 26px Poppins; color: var(--b); }
+  .i2 .who { left: 64px; right: 64px; top: 1060px; text-align: center; font: 700 22px Inter; color: var(--a); }
+  .i2 .who b { color: var(--b); }
+  .i2 .doms { left: 64px; top: 540px; width: 520px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .i2 .doms span { font: 700 21px Inter; color: var(--a); background: #fff; border: 2.5px solid var(--a); border-radius: 30px; padding: 10px 18px; }
+  .i2 .doms span:first-child { background: var(--b); border-color: var(--b); color: #fff; }
+  .i2 .foot { background: var(--a); color: #fff; }
+  .i2 .btn { background: var(--b); color: #fff; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  const PH = "+91 93614 30865", MAIL = "contact@dheenex.com";
+  const LOGO_W = "assets/dheenex-technology-logo-white.png", LOGO_C = "assets/dheenex-technology-logo.png";
+
+  /* Flat illustrations, drawn with the poster's own 2–3 colours (a = accent, d = dark, l = light). */
+  const student = (a, d, l, skin = "#f2c09a") => `
+    <svg class="ill" viewBox="0 0 500 520" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="250" cy="270" r="230" fill="${a}" opacity=".16"/>
+      <!-- floating code tags -->
+      <g font-family="Poppins" font-weight="900" fill="${a}">
+        <text x="40" y="120" font-size="54">&lt;/&gt;</text><text x="400" y="160" font-size="46">{ }</text><text x="420" y="330" font-size="40">;</text>
+      </g>
+      <!-- chair back -->
+      <rect x="150" y="250" width="200" height="190" rx="40" fill="${d}" opacity=".35"/>
+      <!-- body -->
+      <path d="M160 470 Q160 300 250 300 Q340 300 340 470 Z" fill="${a}"/>
+      <rect x="232" y="262" width="36" height="46" rx="12" fill="${skin}"/>
+      <!-- head -->
+      <circle cx="250" cy="215" r="62" fill="${skin}"/>
+      <path d="M188 210 Q186 140 252 142 Q318 142 314 206 Q300 176 252 176 Q206 176 188 210 Z" fill="${d}"/>
+      <circle cx="228" cy="222" r="6" fill="${d}"/><circle cx="272" cy="222" r="6" fill="${d}"/>
+      <path d="M234 246 Q250 258 266 246" stroke="${d}" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- graduation cap -->
+      <path d="M250 112 L340 146 L250 180 L160 146 Z" fill="${d}"/>
+      <rect x="214" y="150" width="72" height="30" fill="${d}"/>
+      <path d="M330 150 L330 196" stroke="${a}" stroke-width="5"/><circle cx="330" cy="200" r="8" fill="${a}"/>
+      <!-- laptop -->
+      <path d="M120 470 L380 470 L400 496 L100 496 Z" fill="${l}"/>
+      <rect x="150" y="350" width="200" height="124" rx="12" fill="${d}"/>
+      <rect x="162" y="362" width="176" height="100" rx="6" fill="${l}"/>
+      <rect x="176" y="378" width="90" height="10" rx="5" fill="${a}"/><rect x="176" y="398" width="130" height="10" rx="5" fill="${d}" opacity=".5"/>
+      <rect x="196" y="418" width="100" height="10" rx="5" fill="${d}" opacity=".5"/><rect x="176" y="438" width="60" height="10" rx="5" fill="${a}"/>
+      <circle cx="250" cy="420" r="0"/>
+      <!-- hands -->
+      <ellipse cx="160" cy="470" rx="22" ry="14" fill="${skin}"/><ellipse cx="340" cy="470" rx="22" ry="14" fill="${skin}"/>
+    </svg>`;
+
+  const books = (a, b, w) => `
+    <svg class="ill" viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="260" cy="338" rx="230" ry="18" fill="#000" opacity=".12"/>
+      <!-- books stack -->
+      <rect x="40" y="270" width="220" height="56" rx="10" fill="${b}"/><rect x="40" y="290" width="220" height="10" fill="${w}" opacity=".6"/>
+      <rect x="60" y="214" width="190" height="56" rx="10" fill="${w}"/><rect x="60" y="234" width="190" height="10" fill="${a}" opacity=".5"/>
+      <rect x="30" y="158" width="210" height="56" rx="10" fill="${b}"/><rect x="30" y="178" width="210" height="10" fill="${w}" opacity=".6"/>
+      <!-- cap on books -->
+      <path d="M135 70 L235 108 L135 146 L35 108 Z" fill="${w}"/><rect x="95" y="112" width="80" height="34" fill="${w}"/>
+      <path d="M225 112 L225 160" stroke="${b}" stroke-width="6"/><circle cx="225" cy="164" r="9" fill="${b}"/>
+      <!-- laptop -->
+      <rect x="270" y="130" width="220" height="150" rx="14" fill="${w}"/>
+      <rect x="284" y="144" width="192" height="122" rx="8" fill="${a}"/>
+      <text x="380" y="222" text-anchor="middle" font-family="Poppins" font-weight="900" font-size="48" fill="${w}">&lt;/&gt;</text>
+      <path d="M250 280 L510 280 L490 312 L270 312 Z" fill="${w}"/>
+      <!-- sparkles -->
+      <path d="M470 60 l8 20 20 8 -20 8 -8 20 -8 -20 -20 -8 20 -8z" fill="${b}"/>
+      <path d="M300 40 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z" fill="${w}"/>
+    </svg>`;
+
+  const developer = (a, d, w, skin = "#e8b48f") => `
+    <svg class="ill" viewBox="0 0 520 560" xmlns="http://www.w3.org/2000/svg">
+      <rect x="40" y="40" width="440" height="440" rx="60" fill="${a}" opacity=".1"/>
+      <!-- monitor -->
+      <rect x="110" y="90" width="300" height="200" rx="16" fill="${w}"/>
+      <rect x="124" y="104" width="272" height="160" rx="8" fill="${d}"/>
+      <g font-family="Consolas, monospace" font-size="20" font-weight="700">
+        <text x="140" y="136" fill="${a}">const intern = {</text>
+        <text x="160" y="166" fill="${w}">project: "live",</text>
+        <text x="160" y="196" fill="${w}">mentor: true,</text>
+        <text x="160" y="226" fill="${a}">certificate: ✓</text>
+        <text x="140" y="254" fill="${a}">}</text>
+      </g>
+      <rect x="236" y="290" width="48" height="40" fill="${w}"/><rect x="190" y="326" width="140" height="14" rx="7" fill="${w}"/>
+      <!-- person from behind -->
+      <path d="M170 560 Q170 410 260 410 Q350 410 350 560 Z" fill="${a}"/>
+      <circle cx="260" cy="372" r="54" fill="${skin}"/>
+      <path d="M206 370 Q204 312 260 312 Q318 312 314 368 Q300 340 260 340 Q220 340 206 370 Z" fill="${d}"/>
+      <rect x="203" y="356" width="18" height="40" rx="9" fill="${d}"/><rect x="299" y="356" width="18" height="40" rx="9" fill="${d}"/>
+      <path d="M206 360 Q260 300 314 360" stroke="${d}" stroke-width="10" fill="none"/>
+      <!-- chat bubble -->
+      <rect x="370" y="330" width="130" height="70" rx="20" fill="${a}"/><path d="M390 398 l0 26 24 -26z" fill="${a}"/>
+      <text x="435" y="376" text-anchor="middle" font-family="Poppins" font-weight="900" font-size="28" fill="${d}">PR ✓</text>
+    </svg>`;
+
+  const rocket = (a, b, w) => `
+    <svg class="ill" viewBox="0 0 460 560" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="90" cy="110" r="10" fill="${w}"/><circle cx="380" cy="80" r="7" fill="${w}"/><circle cx="400" cy="300" r="9" fill="${w}"/>
+      <path d="M60 300 l7 18 18 7 -18 7 -7 18 -7 -18 -18 -7 18 -7z" fill="${b}"/>
+      <!-- rocket -->
+      <g transform="rotate(30 230 260)">
+        <path d="M230 40 Q300 120 300 260 L160 260 Q160 120 230 40 Z" fill="${w}"/>
+        <circle cx="230" cy="160" r="34" fill="${a}" stroke="${b}" stroke-width="10"/>
+        <path d="M160 200 L110 290 L160 270 Z" fill="${b}"/><path d="M300 200 L350 290 L300 270 Z" fill="${b}"/>
+        <rect x="190" y="258" width="80" height="24" rx="8" fill="${b}"/>
+        <path d="M200 284 Q230 400 260 284 Z" fill="${b}"/><path d="M214 284 Q230 350 246 284 Z" fill="${w}"/>
+      </g>
+      <!-- trail -->
+      <path d="M70 540 Q120 470 150 420" stroke="${w}" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="2 26"/>
+    </svg>`;
+
+  const S = {
+    c1: () => `<div class="P c1">
+      <img class="abs logo" src="${LOGO_W}"><span class="abs tagtop">Courses 2026</span>
+      <div class="dots" style="left:470px;top:150px"></div>
+      <h1 class="abs">Learn<br>to code.<span>Get hired.</span></h1>
+      <p class="abs sub">Job-ready IT courses with live projects, mentor support and a certificate.</p>
+      ${student("#ffc727", "#0b1f4d", "#ffffff").replace('class="ill"', 'class="ill" style="right:10px;top:300px;width:480px"')}
+      <div class="abs list">
+        <div class="row hot"><span>MERN Full Stack<small>4 months</small></span><b>₹6,999</b></div>
+        <div class="row"><span>Java<small>2 months</small></span><b>₹4,000</b></div>
+        <div class="row"><span>Python<small>2 months</small></span><b>₹4,000</b></div>
+        <div class="row"><span>React Native<small>2.5 months</small></span><b>₹5,999</b></div>
+        <div class="row"><span>Spring Boot<small>3 months</small></span><b>₹5,999</b></div>
+        <div class="row"><span>DSA<small>2 months</small></span><b>₹3,999</b></div>
+      </div>
+      <p class="abs more">+ Next.js, NestJS, Django, React, Flutter &amp; UI/UX</p>
+      <div class="abs sticker"><small>FROM</small><b>₹2,999</b><em>per course</em></div>
+      <div class="abs foot"><div><small>Call or WhatsApp to enroll</small><b>${PH}</b></div><span class="btn">Enroll now →</span></div>
+    </div>`,
+
+    c2: () => `<div class="P c2">
+      <div class="abs band"></div>
+      <img class="abs logo" src="${LOGO_W}"><span class="abs tagtop">Admissions open</span>
+      <h1 class="abs">Your IT career<br>starts <span>here.</span></h1>
+      <p class="abs sub">12 job-ready courses · hands-on labs · live projects · certificate</p>
+      ${books("#1d4ed8", "#ff6b4a", "#ffffff").replace('class="ill"', 'class="ill" style="left:280px;top:430px;width:520px"')}
+      <div class="abs grid">
+        <div class="cell hot"><span>MERN ★</span><b>₹6,999</b></div><div class="cell"><span>Java</span><b>₹4,000</b></div><div class="cell"><span>Python</span><b>₹4,000</b></div>
+        <div class="cell"><span>Next.js</span><b>₹4,999</b></div><div class="cell"><span>NestJS</span><b>₹4,999</b></div><div class="cell"><span>React Native</span><b>₹5,999</b></div>
+        <div class="cell"><span>Spring Boot</span><b>₹5,999</b></div><div class="cell"><span>Django</span><b>₹4,999</b></div><div class="cell"><span>DSA</span><b>₹3,999</b></div>
+        <div class="cell"><span>React</span><b>₹3,999</b></div><div class="cell"><span>Flutter</span><b>₹4,999</b></div><div class="cell"><span>UI/UX</span><b>₹2,999</b></div>
+      </div>
+      <div class="abs foot"><div><small>Call or WhatsApp to enroll</small><b>${PH}</b></div><span class="btn">Enroll now →</span></div>
+    </div>`,
+
+    i1: () => `<div class="P i1">
+      <img class="abs logo" src="${LOGO_W}"><span class="abs tagtop">2026 batch</span>
+      <div class="abs big">INTERN</div>
+      <h2 class="abs">on <span>live projects</span></h2>
+      <p class="abs sub">Join our development team and build real software, not just practice exercises.</p>
+      ${developer("#c6f432", "#0e0e0e", "#ffffff").replace('class="ill"', 'class="ill" style="right:20px;top:480px;width:500px"')}
+      <div class="abs gets">
+        <div><i>✓</i>Real client projects</div><div><i>✓</i>Mentor code reviews</div>
+        <div><i>✓</i>Internship certificate</div><div><i>✓</i>Project for your resume</div><div><i>✓</i>Online or on campus</div>
+      </div>
+      <div class="abs doms"><span>Full Stack (MERN)</span><span>Java · Spring Boot</span><span>Python · Django</span><span>Mobile apps</span><span>UI/UX</span></div>
+      <div class="abs foot"><div><small>Call or WhatsApp to apply</small><b>${PH}</b></div><span class="btn">Apply now →</span></div>
+    </div>`,
+
+    i2: () => `<div class="P i2">
+      <div class="abs blob"></div>
+      <img class="abs logo" src="${LOGO_C}"><span class="abs tagtop">Internship</span>
+      <h1 class="abs">Launch your<span>tech career.</span></h1>
+      <p class="abs sub">A real internship with DheeneX: learn, build live projects and earn your certificate.</p>
+      ${rocket("#0f766e", "#f97316", "#fff7e6").replace('class="ill"', 'class="ill" style="left:640px;top:280px;width:400px"')}
+      <div class="abs doms"><span>Domains</span><span>Full Stack Web</span><span>Java · Spring Boot</span><span>Python · Django</span><span>Mobile apps</span><span>UI/UX</span></div>
+      <div class="abs path">
+        <div class="st"><div class="n">1</div><b>Apply</b><span>Pick your domain</span></div>
+        <div class="st"><div class="n">2</div><b>Learn</b><span>Train on real tools</span></div>
+        <div class="st"><div class="n">3</div><b>Build</b><span>Live projects + mentor</span></div>
+        <div class="st"><div class="n">4</div><b>Certify</b><span>Certificate &amp; resume project</span></div>
+      </div>
+      <p class="abs who">For <b>college students</b>, <b>final-year project students</b> and <b>freshers</b> · online or on campus</p>
+      <div class="abs foot"><div><small>Call or WhatsApp to apply</small><b>${PH}</b></div><span class="btn">Apply now →</span></div>
+    </div>`,
+  };
+  const n = location.hash.slice(1) || "c1";
+  document.getElementById("root").innerHTML = (S[n] || S.c1)();
+</script>
+</body>
+</html>

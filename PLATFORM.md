@@ -111,9 +111,10 @@ project, which was dropped). It reuses what the platform already has instead of 
 | Workers | Worker Management | Job cards are assigned to workers (WRK-0001…). |
 | Numbering | ERP sequences | `MO/26-27/00001` (production orders), `QC/26-27/00001` (inspections), per organization and financial year. |
 
-**Code:** `server/src/manufacturing/` (presets, service, quality service, controller); admin pages **Production**
-(`/dashboard/manufacturing`: overview, production orders, shop floor, bills of materials, workflows & set-up) and
-**Quality Control** (`/dashboard/quality`: inspections, checklists).
+**Code:** `server/src/manufacturing/` (presets, service, quality service, workforce service, controller); admin pages
+**Production** (`/dashboard/manufacturing`: overview, production orders, shop floor, targets, bills of materials,
+workflows & set-up), **Factory Workforce** (`/dashboard/workforce`: attendance register, overtime, leave, wages) and
+**Quality Control** (`/dashboard/quality`: inspections, checklists, reports).
 
 **Access:** plan module `MANUFACTURING`; matrix areas **Production** and **Quality Control** (Admin by default;
 Team Lead / Supervisor may view and run job cards, and view and record inspections). A Super Admin switches the module
@@ -126,14 +127,37 @@ store) → job cards: assign, start, pause, resume, complete with good/rejected 
 after the one before; QC stages need a passed in-process inspection) → final inspection (required by default) →
 receive finished goods into the FG store at material cost → completed. Cancelling returns issued materials at cost.
 
+**Factory Workforce** (`workforce.service.ts`, `workforce-math.ts`) is for shop-floor Workers (WRK-…), separate from
+employee attendance in HRMS. It reuses HRMS shifts (`hr_shifts`); each worker has a default shift (`workers.shiftId`).
+- *Attendance register:* per day, status Present / Half day / Absent / On leave / Week off, with in and out times
+  ("HH:MM"; an out time at or before the in time is the next morning, for night shifts). The server works out worked
+  minutes (break taken off), lateness (beyond the shift's grace) and overtime. No future dates.
+- *Overtime:* time beyond the shift (half of it on a half day), from `otMinMinutes` on, in blocks of `otRoundMinutes`
+  (defaults 30 / 30; set in Production → Workflows & set-up). It waits for approval; a correction that changes the
+  minutes sends it back to Pending. Pay = hours × (daily wage ÷ shift hours) × `otMultiplier` (default 2).
+- *Leave:* casual, sick (paid) or unpaid; approving marks the days On leave (days already worked are left alone);
+  rejecting or deleting an approved leave clears them.
+- *Wages:* daily wage × paid days (present 1, half day ½, paid leave 1) + approved overtime, per worker, with CSV.
+
+**Targets** (Production → Targets): a daily target for the whole factory, a department or a worker, set for a range of
+days and weekdays (setting again replaces the same day and scope). Factory output is finished goods (good quantity of
+orders completed that day, as in "Finished today"); departments and workers count the job cards they completed.
+Days are in the organization's time zone (`organization_profile.timezone`, default Asia/Kolkata), also on the overview.
+
 **Tables:** 11 `mfg_*` tables in `server/prisma/pending-manufacturing.sql` (additive only), **applied to Supabase on
+2026-12-03**; workforce: `mfg_attendance`, `mfg_leaves`, `mfg_targets`, `workers.shiftId` and four overtime-rule
+columns on `mfg_profiles` in `server/prisma/pending-workforce.sql` (additive only), **applied to Supabase on
 2026-12-03**. Not yet covered by `pending-rls.sql` (row-level security stays off by default).
 
-**Tested:** `src/manufacturing/presets.spec.ts` (quality rules, presets) and `manufacturing-db.spec.ts` on PGlite with
-two organizations: full order cycle with balanced books, return and cancel, and isolation (9 tests). The admin pages
-type-check and build; they have not been clicked through against live data yet.
+**Tested:** `src/manufacturing/presets.spec.ts` (quality rules, presets), `manufacturing-db.spec.ts` on PGlite with
+two organizations: full order cycle with balanced books, return and cancel, and isolation (9 tests);
+`workforce-math.spec.ts` (shift, lateness, overtime and pay rules, 10 tests) and `workforce-db.spec.ts` on PGlite with
+two organizations: register, overtime approval, leave, wages, targets by local day and isolation (6 tests). All admin
+pages were clicked through on a local server against the Demo Company's data (attendance 16 Nov – 3 Dec, leave,
+overtime and targets created through the API).
 
-**Not done yet:** a worker-facing mobile screen for job cards, linking orders to sales orders in the UI, labour and
+**Not done yet:** a worker-facing mobile screen for job cards (and worker self check-in), carrying worker wages into
+Payroll, linking orders to sales orders in the UI, labour and
 overhead costing, machine/loom tracking, textile roll and lot tracking, Excel import of BOMs, and production reports
 in Reports.
 

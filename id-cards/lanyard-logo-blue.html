@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DheeneX lanyard: Logo-Blue, logo in two places</title>
+<style>
+  /*
+    Lanyard strap matching the Logo-Blue ID card: 900 × 25 mm at 300 dpi = 10630 × 295 px.
+    The logo appears twice, 150 mm from each end, so one shows on each side of the chest when worn.
+    The second logo is turned 180°, so both read the same way once the strap hangs around the neck.
+  */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 10630px; height: 295px; overflow: hidden; }
+  .strap { position: relative; width: 10630px; height: 295px; overflow: hidden; background: #ffffff; }
+  .edge-top { position: absolute; left: 0; right: 0; top: 0; height: 16px; background: #0a2472; }
+  .edge-bot { position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: #2563eb; }
+  .pale { position: absolute; left: 0; right: 0; top: 16px; height: 8px; background: #eaf1ff; }
+  .pale.b { top: auto; bottom: 16px; }
+  .logo { position: absolute; top: 50%; height: 176px; }
+  .logo.a { left: 1771px; transform: translate(-50%, -50%); }
+  .logo.b { left: 8858px; transform: translate(-50%, -50%) rotate(180deg); }
+</style>
+</head>
+<body>
+  <div class="strap">
+    <div class="edge-top"></div><div class="pale"></div><div class="pale b"></div><div class="edge-bot"></div>
+    <img class="logo a" src="assets/dheenex-technology-logo.png" alt="">
+    <img class="logo b" src="assets/dheenex-technology-logo.png" alt="">
+  </div>
+</body>
+</html>

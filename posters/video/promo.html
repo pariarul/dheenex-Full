@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DheeneX Web Development Promo</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #050b1f; }
+  body { font-family: Inter, "Segoe UI", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  .pop, h1, h2, .price, .chip, .cta, .badge { font-family: Poppins, "Segoe UI", sans-serif; }
+
+  /* ── Timeline helpers: every animation has an absolute delay on one 30 s timeline ── */
+  .scene { position: absolute; inset: 0; overflow: hidden; opacity: 0;
+           animation-name: sceneIn, sceneOut; animation-duration: .6s, .5s; animation-fill-mode: both, forwards; animation-timing-function: cubic-bezier(.2,.8,.2,1), ease-in; }
+  @keyframes sceneIn { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+  @keyframes sceneOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(.96); } }
+  .up { animation: up .75s cubic-bezier(.2,.9,.2,1) both; }
+  @keyframes up { from { opacity: 0; transform: translateY(70px); } to { opacity: 1; transform: none; } }
+  .left { animation: left .7s cubic-bezier(.2,.9,.2,1) both; }
+  @keyframes left { from { opacity: 0; transform: translateX(-80px); } to { opacity: 1; transform: none; } }
+  .zoom { animation: zoom .8s cubic-bezier(.3,1.6,.4,1) both; }
+  @keyframes zoom { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+  .drop { animation: drop .9s cubic-bezier(.3,1.4,.4,1) both; }
+  @keyframes drop { from { opacity: 0; transform: translateY(-260px) rotate(-6deg); } to { opacity: 1; transform: none; } }
+  .type { animation: type .9s steps(28) both; }
+  @keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  .pulse { animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,.45); } 50% { transform: scale(1.05); box-shadow: 0 0 0 26px rgba(255,255,255,0); } }
+  .float { animation: float 4s ease-in-out infinite; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-24px); } }
+  .spin { animation: spin 18s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── Shared pieces ── */
+  .bg { position: absolute; inset: 0; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(10px); }
+  .grid { position: absolute; inset: 0; opacity: .08; background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 60px 60px; }
+  .logo { position: absolute; top: 90px; left: 50%; transform: translateX(-50%); height: 86px; }
+  .inner { position: absolute; inset: 0; padding: 0 90px; display: flex; flex-direction: column; justify-content: center; }
+  .center { align-items: center; text-align: center; }
+
+  /* Scene 1: hook */
+  .s1 .bg { background: radial-gradient(1200px 1200px at 80% 10%, #1d4ed8 0%, transparent 60%), radial-gradient(1000px 1000px at 0% 100%, #7c3aed 0%, transparent 55%), #050b1f; }
+  .editor { position: absolute; left: 90px; right: 90px; top: 1270px; border-radius: 30px; background: rgba(8,15,40,.82); border: 2px solid rgba(255,255,255,.12); padding: 34px 40px; font-family: "JetBrains Mono", monospace; font-size: 30px; line-height: 1.75; color: #cbd5e1; box-shadow: 0 40px 90px rgba(0,0,0,.5); }
+  .editor .dots { display: flex; gap: 12px; margin-bottom: 18px; }
+  .editor .dots i { width: 18px; height: 18px; border-radius: 50%; display: block; }
+  .editor .ln { white-space: nowrap; display: block; }
+  .k { color: #f472b6; } .s { color: #86efac; } .t { color: #7dd3fc; } .c { color: #64748b; }
+  .s1 h1 { font-size: 132px; line-height: 1.02; font-weight: 900; letter-spacing: -.03em; }
+  .grad { background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .s1 p { margin-top: 34px; font-size: 44px; color: rgba(255,255,255,.85); }
+
+  /* Scene 2: we build it */
+  .s2 .bg { background: radial-gradient(1100px 1100px at 20% 0%, #0ea5e9 0%, transparent 55%), radial-gradient(900px 900px at 100% 100%, #2563eb 0%, transparent 55%), #061433; }
+  .browser { width: 900px; border-radius: 34px; background: #fff; overflow: hidden; box-shadow: 0 50px 110px rgba(0,0,0,.45); margin: 0 auto; }
+  .bar { height: 70px; background: #e2e8f0; display: flex; align-items: center; gap: 12px; padding: 0 26px; }
+  .bar i { width: 18px; height: 18px; border-radius: 50%; display: block; }
+  .bar span { margin-left: 18px; flex: 1; height: 34px; border-radius: 17px; background: #fff; color: #64748b; font-size: 20px; display: flex; align-items: center; padding-left: 20px; }
+  .page { padding: 34px; display: grid; gap: 24px; }
+  .hero { height: 250px; border-radius: 24px; background: linear-gradient(120deg, #1d4ed8, #7c3aed); padding: 40px; }
+  .hero b { display: block; width: 62%; height: 38px; border-radius: 10px; background: rgba(255,255,255,.95); }
+  .hero em { display: block; margin-top: 18px; width: 44%; height: 22px; border-radius: 8px; background: rgba(255,255,255,.6); }
+  .hero u { display: block; margin-top: 34px; width: 200px; height: 56px; border-radius: 16px; background: #fbbf24; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .cards div { height: 190px; border-radius: 20px; background: #eef2ff; padding: 22px; }
+  .cards div b { display: block; width: 54px; height: 54px; border-radius: 14px; }
+  .cards div em { display: block; margin-top: 22px; height: 18px; border-radius: 6px; background: #cbd5e1; }
+  .cards div u { display: block; margin-top: 12px; width: 70%; height: 18px; border-radius: 6px; background: #e2e8f0; }
+  .steps { margin-top: 90px; display: flex; justify-content: center; gap: 22px; }
+  .chip { font-size: 40px; font-weight: 800; padding: 22px 38px; border-radius: 30px; background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.3); }
+  .arrow { font-size: 44px; font-weight: 800; align-self: center; color: #7dd3fc; }
+  .s2 h2 { margin-bottom: 70px; font-size: 92px; font-weight: 900; line-height: 1.05; text-align: center; letter-spacing: -.02em; }
+
+  /* Package scenes */
+  .pkg .bg { background: var(--bg); }
+  .pkg .kicker { font-family: Poppins, sans-serif; font-weight: 800; font-size: 40px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 18px; }
+  .pkg .kicker i { width: 70px; height: 6px; border-radius: 6px; background: var(--accent); display: block; }
+  .pkg h2 { margin-top: 20px; font-size: 128px; line-height: .98; font-weight: 900; letter-spacing: -.03em; }
+  .pkg h2 span { color: var(--accent); }
+  .pricebox { margin-top: 64px; position: relative; border-radius: 48px; background: #fff; color: #0f172a; padding: 58px 56px 52px; box-shadow: 0 50px 110px rgba(0,0,0,.4); }
+  .pricebox small { font-size: 32px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #64748b; }
+  .price { font-size: 200px; font-weight: 900; line-height: 1; letter-spacing: -.04em; color: var(--solid); margin-top: 8px; }
+  .price sup { font-size: 96px; vertical-align: 82px; margin-right: 6px; }
+  .pricebox .note { font-size: 32px; color: #475569; margin-top: 12px; }
+  .badge { position: absolute; top: -34px; right: 50px; background: var(--accent); color: var(--solid); font-weight: 900; font-size: 32px; letter-spacing: .08em; padding: 16px 32px; border-radius: 40px; text-transform: uppercase; }
+  .feats { margin-top: 64px; list-style: none; display: grid; gap: 28px; }
+  .feats li { display: flex; align-items: center; gap: 26px; font-size: 46px; font-weight: 600; }
+  .feats .ck { width: 70px; height: 70px; border-radius: 22px; background: var(--accent); color: var(--solid); display: flex; align-items: center; justify-content: center; flex: none; }
+  .feats .ck svg { width: 40px; height: 40px; }
+  .ring { position: absolute; right: -260px; top: 160px; width: 760px; height: 760px; border-radius: 50%; border: 3px dashed rgba(255,255,255,.18); }
+
+  .brandbar { position: absolute; left: 90px; right: 90px; bottom: 90px; display: flex; justify-content: space-between; align-items: center; padding-top: 34px; border-top: 2px solid rgba(255,255,255,.18); }
+  .brandbar img { height: 62px; }
+  .brandbar span { font-family: Poppins, sans-serif; font-size: 40px; font-weight: 800; }
+
+  /* Scene 6: call to action */
+  .s6 .bg { background: radial-gradient(1200px 1200px at 50% 0%, #2563eb 0%, transparent 60%), radial-gradient(900px 900px at 100% 100%, #db2777 0%, transparent 55%), #050b1f; }
+  .mini { display: grid; gap: 22px; margin-top: 60px; width: 100%; }
+  .mini div { display: flex; justify-content: space-between; align-items: center; padding: 30px 40px; border-radius: 30px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.2); font-size: 44px; font-weight: 600; }
+  .mini b { font-family: Poppins, sans-serif; font-size: 54px; font-weight: 900; }
+  .s6 h2 { font-size: 112px; font-weight: 900; line-height: 1.02; letter-spacing: -.03em; }
+  .cta { margin-top: 80px; display: inline-block; font-size: 52px; font-weight: 900; padding: 36px 64px; border-radius: 40px; background: #fff; color: #1e3a8a; }
+  .contact { margin-top: 64px; font-size: 42px; line-height: 1.6; color: rgba(255,255,255,.9); }
+  .contact b { font-family: Poppins, sans-serif; font-size: 76px; font-weight: 900; display: block; color: #fff; letter-spacing: .01em; }
+  .contact .wa { color: #4ade80; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- ═══ Scene 1 · 0–4.2 s · hook ═══ -->
+<section class="scene s1" style="animation-delay: 0s, 4.0s">
+  <div class="bg"></div><div class="grid"></div>
+  <img class="logo zoom" style="animation-delay:.1s" src="../assets/dheenex-technology-logo-white.png" alt="">
+  <div class="inner" style="justify-content:flex-start; padding-top: 380px">
+    <h1><span class="up" style="display:block; animation-delay:.35s">Need a</span><span class="up grad" style="display:block; animation-delay:.6s">website</span><span class="up" style="display:block; animation-delay:.85s">for your business?</span></h1>
+    <p class="up" style="animation-delay:1.3s">We build it. Fast. Affordable.</p>
+  </div>
+  <div class="editor up" style="animation-delay:1.5s">
+    <div class="dots"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#4ade80"></i></div>
+    <span class="ln type" style="animation-delay:1.9s"><span class="k">const</span> <span class="t">website</span> = <span class="k">await</span> dheenex.<span class="t">build</span>({</span>
+    <span class="ln type" style="animation-delay:2.3s">&nbsp;&nbsp;design: <span class="s">"modern"</span>, mobile: <span class="k">true</span>,</span>
+    <span class="ln type" style="animation-delay:2.7s">&nbsp;&nbsp;seo: <span class="k">true</span>, speed: <span class="s">"fast"</span></span>
+    <span class="ln type" style="animation-delay:3.1s">}); <span class="c">// ready to launch 🚀</span></span>
+  </div>
+</section>
+
+<!-- ═══ Scene 2 · 4.2–8 s · we build it ═══ -->
+<section class="scene s2" style="animation-delay: 4.2s, 7.8s">
+  <div class="bg"></div><div class="grid"></div>
+  <div class="inner center">
+    <h2 class="up" style="animation-delay:4.4s">Websites that<br>grow your business</h2>
+    <div class="browser drop" style="animation-delay:4.7s">
+      <div class="bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#4ade80"></i><span>www.yourbusiness.com</span></div>
+      <div class="page">
+        <div class="hero up" style="animation-delay:5.2s"><b></b><em></em><u></u></div>
+        <div class="cards">
+          <div class="zoom" style="animation-delay:5.6s"><b style="background:#93c5fd"></b><em></em><u></u></div>
+          <div class="zoom" style="animation-delay:5.8s"><b style="background:#c4b5fd"></b><em></em><u></u></div>
+          <div class="zoom" style="animation-delay:6.0s"><b style="background:#86efac"></b><em></em><u></u></div>
+        </div>
+      </div>
+    </div>
+    <div class="steps">
+      <span class="chip zoom" style="animation-delay:6.3s">Design</span><span class="arrow up" style="animation-delay:6.5s">→</span>
+      <span class="chip zoom" style="animation-delay:6.7s">Develop</span><span class="arrow up" style="animation-delay:6.9s">→</span>
+      <span class="chip zoom" style="animation-delay:7.1s; background:#fbbf24; color:#1e3a8a; border-color:#fbbf24">Launch</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Scene 3 · 8–13.5 s · Static ═══ -->
+<section class="scene pkg" style="--bg: linear-gradient(165deg, #081b52 0%, #0b3aa6 55%, #0a2a78 100%); --accent:#7dd3fc; --solid:#0b2f86; animation-delay: 8.0s, 13.3s">
+  <div class="bg"></div><div class="grid"></div><div class="ring spin"></div>
+  <div class="inner">
+    <span class="kicker left" style="animation-delay:8.2s"><i></i>Static Website</span>
+    <h2 class="up" style="animation-delay:8.4s">Your business,<br><span>online.</span></h2>
+    <div class="pricebox zoom" style="animation-delay:9.0s">
+      <span class="badge">Best for starters</span>
+      <small>Package price</small>
+      <div class="price"><sup>₹</sup>3,999</div>
+      <div class="note">Shops · Clinics · Portfolios</div>
+    </div>
+    <ul class="feats">
+      <li class="left" style="animation-delay:9.8s"><span class="ck">✓</span>Up to 5 pages</li>
+      <li class="left" style="animation-delay:10.2s"><span class="ck">✓</span>Mobile-friendly design</li>
+      <li class="left" style="animation-delay:10.6s"><span class="ck">✓</span>Contact form & WhatsApp</li>
+      <li class="left" style="animation-delay:11.0s"><span class="ck">✓</span>Basic SEO setup</li>
+    </ul>
+  </div>
+  <div class="brandbar up" style="animation-delay:8.6s"><img src="../assets/dheenex-technology-logo-white.png" alt=""><span>+91 93614 30865</span></div>
+</section>
+
+<!-- ═══ Scene 4 · 13.5–19 s · Dynamic ═══ -->
+<section class="scene pkg" style="--bg: linear-gradient(165deg, #2a0b5e 0%, #5b21b6 55%, #312e81 100%); --accent:#fcd34d; --solid:#4c1d95; animation-delay: 13.5s, 18.8s">
+  <div class="bg"></div><div class="grid"></div><div class="ring spin"></div>
+  <div class="inner">
+    <span class="kicker left" style="animation-delay:13.7s"><i></i>Dynamic Website</span>
+    <h2 class="up" style="animation-delay:13.9s">Update it<br><span>yourself.</span></h2>
+    <div class="pricebox zoom" style="animation-delay:14.5s">
+      <span class="badge">Most popular</span>
+      <small>Package price</small>
+      <div class="price"><sup>₹</sup>6,599</div>
+      <div class="note">Schools · Agencies · Companies</div>
+    </div>
+    <ul class="feats">
+      <li class="left" style="animation-delay:15.3s"><span class="ck">✓</span>Admin panel to edit content</li>
+      <li class="left" style="animation-delay:15.7s"><span class="ck">✓</span>Up to 10 pages</li>
+      <li class="left" style="animation-delay:16.1s"><span class="ck">✓</span>Blog, gallery & news</li>
+      <li class="left" style="animation-delay:16.5s"><span class="ck">✓</span>Enquiry & lead management</li>
+    </ul>
+  </div>
+  <div class="brandbar up" style="animation-delay:14.1s"><img src="../assets/dheenex-technology-logo-white.png" alt=""><span>+91 93614 30865</span></div>
+</section>
+
+<!-- ═══ Scene 5 · 19–24.5 s · E-commerce ═══ -->
+<section class="scene pkg" style="--bg: linear-gradient(165deg, #053b2e 0%, #047857 55%, #065f46 100%); --accent:#fdba74; --solid:#065f46; animation-delay: 19.0s, 24.3s">
+  <div class="bg"></div><div class="grid"></div><div class="ring spin"></div>
+  <div class="inner">
+    <span class="kicker left" style="animation-delay:19.2s"><i></i>E-commerce Website</span>
+    <h2 class="up" style="animation-delay:19.4s">Sell online,<br><span>24 × 7.</span></h2>
+    <div class="pricebox zoom" style="animation-delay:20.0s">
+      <span class="badge">Start selling</span>
+      <small>Package price</small>
+      <div class="price"><sup>₹</sup>9,999</div>
+      <div class="note">Retail · Fashion · Food · Brands</div>
+    </div>
+    <ul class="feats">
+      <li class="left" style="animation-delay:20.8s"><span class="ck">✓</span>Product catalogue & cart</li>
+      <li class="left" style="animation-delay:21.2s"><span class="ck">✓</span>Secure payments (UPI, cards)</li>
+      <li class="left" style="animation-delay:21.6s"><span class="ck">✓</span>Order & stock management</li>
+      <li class="left" style="animation-delay:22.0s"><span class="ck">✓</span>Coupons & customer accounts</li>
+    </ul>
+  </div>
+  <div class="brandbar up" style="animation-delay:19.6s"><img src="../assets/dheenex-technology-logo-white.png" alt=""><span>+91 93614 30865</span></div>
+</section>
+
+<!-- ═══ Scene 6 · 24.5–30 s · call to action ═══ -->
+<section class="scene s6" style="animation-delay: 24.5s, 99s">
+  <div class="bg"></div><div class="grid"></div>
+  <img class="logo zoom" style="animation-delay:24.6s" src="../assets/dheenex-technology-logo-white.png" alt="">
+  <div class="inner center" style="padding-top: 80px">
+    <h2 class="up" style="animation-delay:24.8s">Pick your<br><span class="grad">website</span> today</h2>
+    <div class="mini">
+      <div class="left" style="animation-delay:25.3s"><span>Static Website</span><b style="color:#7dd3fc">₹3,999</b></div>
+      <div class="left" style="animation-delay:25.55s"><span>Dynamic Website</span><b style="color:#fcd34d">₹6,599</b></div>
+      <div class="left" style="animation-delay:25.8s"><span>E-commerce Website</span><b style="color:#fdba74">₹9,999</b></div>
+    </div>
+    <div class="zoom" style="animation-delay:26.4s"><span class="cta pulse">Book now →</span></div>
+    <div class="contact up" style="animation-delay:26.9s">
+      <b>+91 93614 30865</b>
+      <span class="wa">WhatsApp us</span> · contact@dheenex.com
+    </div>
+  </div>
+</section>
+
+<script>
+  // Recording: render.py calls seek(seconds) for each frame. Opened in a normal browser, it simply plays.
+  window.seek = (t) => {
+    for (const a of document.getAnimations()) { a.pause(); a.currentTime = t * 1000; }
+  };
+</script>
+</body>
+</html>

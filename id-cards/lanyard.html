@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DheeneX lanyard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Lanyard strap artwork: 900 × 25 mm at 300 dpi = 10630 × 295 px (one full strap; the print shop sews/loops it) */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 10630px; height: 295px; overflow: hidden; }
+  .strap { position: relative; width: 10630px; height: 295px; overflow: hidden; display: flex; align-items: center; }
+  .strap::before, .strap::after { content: ""; position: absolute; left: 0; right: 0; height: 14px; }
+  .strap::before { top: 0; } .strap::after { bottom: 0; }
+  .row { display: flex; align-items: center; white-space: nowrap; padding-left: 60px; }
+  .unit { display: flex; align-items: center; gap: 54px; padding-right: 54px; }
+  .unit img { height: 150px; display: block; }
+  .unit .t { font: 800 74px Poppins; letter-spacing: .22em; }
+  .unit .w { font: 700 64px Poppins; letter-spacing: .06em; }
+  .unit .d { width: 22px; height: 22px; border-radius: 50%; }
+  .unit.logo-only { padding: 0 150px 0 0; gap: 0; }
+  .unit.logo-only img { height: 170px; }
+
+  .navy { background: linear-gradient(180deg, #071a55 0%, #0a2472 50%, #071a55 100%); }
+  .navy::before, .navy::after { background: linear-gradient(90deg, #2563eb, #93c5fd, #2563eb); }
+  .navy .t { color: #fff; } .navy .w { color: #93c5fd; } .navy .d { background: #2563eb; }
+
+  .white { background: #ffffff; }
+  .white::before, .white::after { background: #0a2472; }
+  .white .t { color: #0a2472; } .white .w { color: #2563eb; } .white .d { background: #2563eb; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  // #navy / #white: logo + name + website.  #navy-logo / #white-logo: logo only, evenly spaced.
+  const [style, mode] = (location.hash.slice(1) || "navy").split("-");
+  const logo = style === "navy" ? "assets/dheenex-technology-logo-white.png" : "assets/dheenex-technology-logo.png";
+  const unit = mode === "logo"
+    ? `<div class="unit logo-only"><img src="${logo}"></div>`
+    : `<div class="unit"><img src="${logo}"><span class="d"></span><span class="t">DHEENEX TECHNOLOGY</span><span class="d"></span><span class="w">www.dheenex.com</span><span class="d"></span></div>`;
+  document.getElementById("root").innerHTML = `<div class="strap ${style}"><div class="row">${unit.repeat(mode === "logo" ? 14 : 6)}</div></div>`;
+</script>
+</body>
+</html>

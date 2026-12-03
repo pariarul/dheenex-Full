@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DheeneX lanyard: navy, white logo in two places</title>
+<style>
+  /*
+    Lanyard strap matching the Logo-Blue ID card: 900 × 25 mm at 300 dpi = 10630 × 295 px.
+    The logo appears twice, 150 mm from each end, so one shows on each side of the chest when worn.
+    The second logo is turned 180°, so both read the same way once the strap hangs around the neck.
+  */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 10630px; height: 295px; overflow: hidden; }
+  .strap { position: relative; width: 10630px; height: 295px; overflow: hidden; background: linear-gradient(180deg, #071a55 0%, #0a2472 50%, #071a55 100%); }
+  .edge-top { position: absolute; left: 0; right: 0; top: 0; height: 16px; background: #2563eb; }
+  .edge-bot { position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: #2563eb; }
+  .pale { position: absolute; left: 0; right: 0; top: 26px; height: 4px; background: rgba(234,241,255,.55); }
+  .pale.b { top: auto; bottom: 26px; }
+  .logo { position: absolute; top: 50%; height: 176px; }
+  .logo.a { left: 1771px; transform: translate(-50%, -50%); }
+  .logo.b { left: 8858px; transform: translate(-50%, -50%) rotate(180deg); }
+  /* Company icon, also twice: 70 mm from each end, between the clip and the logo */
+  .icon { position: absolute; top: 50%; height: 240px; }
+  .icon.a { left: 827px; transform: translate(-50%, -50%); }
+  .icon.b { left: 9803px; transform: translate(-50%, -50%) rotate(180deg); }
+</style>
+</head>
+<body>
+  <div class="strap">
+    <div class="edge-top"></div><div class="pale"></div><div class="pale b"></div><div class="edge-bot"></div>
+    <img class="logo a" src="assets/dheenex-technology-logo-white.png" alt="">
+    <img class="logo b" src="assets/dheenex-technology-logo-white.png" alt="">
+    <img class="icon a" src="assets/dheenex-technology-icon-white.png" alt="">
+    <img class="icon b" src="assets/dheenex-technology-icon-white.png" alt="">
+  </div>
+</body>
+</html>

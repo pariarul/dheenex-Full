@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DheeneX Website Packages Poster v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  body { font-family: Inter, "Segoe UI", sans-serif; color: #0f172a; -webkit-font-smoothing: antialiased; }
+  h1, .price, .sticker, .cta, .pill, .eyebrow { font-family: Poppins, "Segoe UI", sans-serif; }
+
+  .poster { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #f5f6fb; }
+  /* Big coloured shape behind the devices */
+  .shape { position: absolute; right: -300px; top: 470px; width: 860px; height: 860px; border-radius: 48% 52% 44% 56% / 52% 46% 54% 48%; background: var(--grad); }
+  .shape2 { position: absolute; right: 70px; top: 500px; width: 96px; height: 96px; border-radius: 50%; background: var(--accent); opacity: .9; }
+  .dots { position: absolute; right: 80px; top: 190px; width: 210px; height: 150px; background-image: radial-gradient(var(--c) 3px, transparent 3.5px); background-size: 30px 30px; opacity: .35; }
+
+  .top { position: absolute; left: 72px; right: 72px; top: 60px; display: flex; justify-content: space-between; align-items: center; }
+  .top img { height: 68px; }
+  .top span { font-family: Poppins, sans-serif; font-weight: 700; font-size: 21px; letter-spacing: .12em; text-transform: uppercase; color: var(--c); background: #fff; border: 2px solid var(--soft); padding: 12px 22px; border-radius: 30px; }
+
+  .eyebrow { position: absolute; left: 72px; top: 196px; font-size: 24px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--c); }
+  h1 { position: absolute; left: 68px; top: 232px; font-size: 122px; line-height: .9; font-weight: 900; letter-spacing: -.04em; }
+  h1 .outline { color: transparent; -webkit-text-stroke: 3px #0f172a; display: block; }
+  h1 .solid { display: block; color: var(--c); }
+  .lead { position: absolute; left: 72px; top: 476px; width: 640px; font-size: 27px; line-height: 1.45; color: #475569; }
+
+  /* Laptop + phone mockups */
+  .laptop { position: absolute; right: 86px; top: 600px; width: 530px; }
+  .screen { border: 18px solid #111827; border-bottom-width: 26px; border-radius: 26px 26px 6px 6px; background: #fff; height: 330px; overflow: hidden; box-shadow: 0 30px 60px rgba(15,23,42,.35); }
+  .base { height: 24px; margin: 0 -46px; background: linear-gradient(#cbd5e1, #94a3b8); border-radius: 0 0 24px 24px; position: relative; }
+  .base::after { content: ""; position: absolute; left: 50%; top: 0; width: 120px; height: 9px; transform: translateX(-50%); background: #64748b; border-radius: 0 0 10px 10px; }
+  .phone { position: absolute; right: 30px; top: 760px; width: 175px; height: 330px; border: 12px solid #111827; border-radius: 34px; background: #fff; overflow: hidden; box-shadow: 0 30px 60px rgba(15,23,42,.4); }
+  .notch { width: 70px; height: 16px; background: #111827; border-radius: 0 0 12px 12px; margin: 0 auto; }
+
+  /* Mini website inside the screens (drawn with blocks) */
+  .nav { height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-bottom: 1px solid #eef2f7; }
+  .nav b { width: 54px; height: 12px; border-radius: 4px; background: var(--c); }
+  .nav i { width: 30px; height: 8px; border-radius: 4px; background: #cbd5e1; }
+  .nav i:first-of-type { margin-left: auto; }
+  .hero { margin: 14px; height: 108px; border-radius: 12px; background: var(--grad); padding: 18px; }
+  .hero b { display: block; width: 58%; height: 16px; border-radius: 5px; background: #fff; }
+  .hero em { display: block; margin-top: 10px; width: 40%; height: 9px; border-radius: 4px; background: rgba(255,255,255,.7); }
+  .hero u { display: block; margin-top: 18px; width: 86px; height: 24px; border-radius: 7px; background: var(--accent); }
+  .tiles { margin: 0 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tiles div { height: 104px; border-radius: 10px; background: #f1f5f9; padding: 10px; }
+  .tiles div b { display: block; height: 52px; border-radius: 8px; background: var(--soft); }
+  .tiles div em { display: block; margin-top: 10px; height: 8px; border-radius: 3px; background: #cbd5e1; }
+  .tiles div u { display: block; margin-top: 7px; width: 55%; height: 8px; border-radius: 3px; background: var(--c); opacity: .55; }
+  /* dashboard variant */
+  .dash { display: grid; grid-template-columns: 100px 1fr; height: 100%; }
+  .side { background: #111827; padding: 14px 10px; display: grid; align-content: start; gap: 10px; }
+  .side i { height: 10px; border-radius: 4px; background: #374151; }
+  .side i:nth-child(2) { background: var(--accent); }
+  .main { padding: 14px; display: grid; gap: 12px; align-content: start; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .kpis div { height: 58px; border-radius: 9px; background: var(--soft); }
+  .chart { height: 130px; border-radius: 10px; background: #f8fafc; display: flex; align-items: flex-end; gap: 10px; padding: 12px; }
+  .chart i { flex: 1; border-radius: 4px 4px 0 0; background: var(--c); opacity: .75; }
+  .rows i { display: block; height: 10px; border-radius: 4px; background: #e2e8f0; margin-top: 8px; }
+  /* phone content */
+  .ph .hero { height: 96px; margin: 10px; }
+  .ph .tiles { grid-template-columns: 1fr 1fr; margin: 0 10px; }
+  .ph .tiles div { height: 90px; }
+  .ph .tiles div b { height: 38px; }
+
+  /* Price sticker */
+  .sticker { position: absolute; left: 470px; top: 880px; width: 230px; height: 230px; border-radius: 50%; background: #0f172a; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-10deg); box-shadow: 0 24px 50px rgba(15,23,42,.45); border: 8px solid #fff; }
+  .sticker small { font-size: 22px; font-weight: 700; letter-spacing: .16em; color: var(--accent); }
+  .sticker .price { font-size: 60px; font-weight: 900; line-height: 1.02; letter-spacing: -.03em; }
+  .sticker .price sup { font-size: 34px; vertical-align: 22px; }
+  .sticker em { font-style: normal; font-size: 17px; color: rgba(255,255,255,.75); margin-top: 2px; }
+
+  /* Features as pills */
+  .pills { position: absolute; left: 72px; top: 610px; width: 370px; display: grid; gap: 16px; }
+  .pill { display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 22px; padding: 16px 20px; font-size: 24px; font-weight: 700; box-shadow: 0 8px 22px rgba(15,23,42,.07); border: 2px solid #eef1f7; }
+  .pill i { flex: none; width: 38px; height: 38px; border-radius: 12px; background: var(--c); color: #fff; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 22px; }
+
+  /* Bottom bar */
+  .footer { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; background: #0f172a; color: #fff; padding: 0 72px; display: flex; align-items: center; justify-content: space-between; }
+  .footer .who { font-size: 24px; color: rgba(255,255,255,.7); }
+  .footer .who b { display: block; font-family: Poppins, sans-serif; font-size: 44px; color: #fff; font-weight: 800; letter-spacing: .01em; margin: 4px 0; }
+  .footer .who span { color: var(--accent); font-weight: 700; }
+  .cta { font-size: 30px; font-weight: 800; background: var(--accent); color: #0f172a; padding: 26px 40px; border-radius: 24px; }
+  .best { position: absolute; left: 72px; top: 990px; width: 370px; line-height: 1.4; font-size: 22px; font-weight: 600; color: #64748b; }
+  .best b { color: #0f172a; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="shape"></div><div class="shape2"></div><div class="dots"></div>
+  <div class="top"><img src="assets/dheenex-technology-logo.png" alt="DheeneX Technology"><span id="chip"></span></div>
+
+  <span class="eyebrow" id="eyebrow"></span>
+  <h1><span class="outline" id="h1a"></span><span class="solid" id="h1b"></span></h1>
+  <p class="lead" id="lead"></p>
+
+  <div class="laptop"><div class="screen" id="screen"></div><div class="base"></div></div>
+  <div class="phone ph"><div class="notch"></div><div id="phone"></div></div>
+
+  <div class="sticker"><small>ONLY</small><div class="price"><sup>₹</sup><span id="price"></span></div><em>one-time</em></div>
+  <div class="pills" id="pills"></div>
+  <p class="best" id="best"></p>
+
+  <div class="footer">
+    <div class="who">Call or WhatsApp<b>+91 93614 30865</b><span>contact@dheenex.com</span></div>
+    <span class="cta">Book now →</span>
+  </div>
+</div>
+
+<script>
+  const site = `<div class="nav"><b></b><i></i><i></i><i></i></div><div class="hero"><b></b><em></em><u></u></div>
+    <div class="tiles"><div><b></b><em></em><u></u></div><div><b></b><em></em><u></u></div><div><b></b><em></em><u></u></div></div>`;
+  const dash = `<div class="dash"><div class="side"><i></i><i></i><i></i><i></i><i></i></div><div class="main">
+    <div class="kpis"><div></div><div></div><div></div></div>
+    <div class="chart"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:70%"></i><i style="height:95%"></i></div>
+    <div class="rows"><i></i><i style="width:80%"></i><i style="width:60%"></i></div></div></div>`;
+  const shop = `<div class="nav"><b></b><i></i><i></i><i style="width:22px;height:22px;border-radius:7px;background:var(--accent)"></i></div>
+    <div class="tiles" style="margin-top:14px"><div><b style="height:70px"></b><em></em><u></u></div><div><b style="height:70px"></b><em></em><u></u></div><div><b style="height:70px"></b><em></em><u></u></div>
+    <div><b style="height:70px"></b><em></em><u></u></div><div><b style="height:70px"></b><em></em><u></u></div><div><b style="height:70px"></b><em></em><u></u></div></div>`;
+  const phoneSite = `<div class="nav"><b></b><i></i></div><div class="hero"><b></b><em></em><u></u></div><div class="tiles"><div><b></b><em></em></div><div><b></b><em></em></div></div>`;
+
+  const V = {
+    static: { c: "#1d4ed8", soft: "#dbeafe", accent: "#facc15", grad: "linear-gradient(135deg,#2563eb,#38bdf8)",
+      chip: "Website package", eyebrow: "Launch your brand", a: "STATIC", b: "WEBSITE", lead: "A fast, good-looking website that brings customers to your door.",
+      pills: ["Up to 5 pages", "Mobile-friendly", "Contact & WhatsApp", "Basic SEO"], price: "3,999", screen: site, best: "Best for <b>shops, clinics & portfolios</b>" },
+    dynamic: { c: "#7c3aed", soft: "#ede9fe", accent: "#fbbf24", grad: "linear-gradient(135deg,#7c3aed,#ec4899)",
+      chip: "Most popular", eyebrow: "Change it any time", a: "DYNAMIC", b: "WEBSITE", lead: "Your own admin panel to update pages, blog and gallery without a developer.",
+      pills: ["Admin panel", "Up to 10 pages", "Blog & gallery", "Enquiry manager"], price: "6,599", screen: dash, best: "Best for <b>schools, agencies & companies</b>" },
+    ecom: { c: "#059669", soft: "#d1fae5", accent: "#fb923c", grad: "linear-gradient(135deg,#059669,#22c55e)",
+      chip: "Online store", eyebrow: "Start selling online", a: "E-COM", b: "WEBSITE", lead: "Your online store with cart, secure payments and order tracking.",
+      pills: ["Products & cart", "UPI & card payments", "Orders & stock", "Coupons & offers"], price: "9,999", screen: shop, best: "Best for <b>retail, fashion & food brands</b>" },
+  };
+  const v = V[location.hash.slice(1)] || V.static;
+  const r = document.documentElement.style;
+  r.setProperty("--c", v.c); r.setProperty("--soft", v.soft); r.setProperty("--accent", v.accent); r.setProperty("--grad", v.grad);
+  const $ = (id) => document.getElementById(id);
+  $("chip").textContent = v.chip; $("eyebrow").textContent = v.eyebrow; $("h1a").textContent = v.a; $("h1b").textContent = v.b;
+  $("lead").textContent = v.lead; $("price").textContent = v.price; $("screen").innerHTML = v.screen; $("phone").innerHTML = phoneSite;
+  $("best").innerHTML = v.best;
+  $("pills").innerHTML = v.pills.map((p) => `<div class="pill"><i>✓</i>${p}</div>`).join("");
+</script>
+</body>
+</html>

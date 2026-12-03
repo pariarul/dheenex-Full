@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DheeneX packages: five poster styles</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  body { font-family: Inter, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  .P { position: relative; width: 1080px; height: 1350px; overflow: hidden; }
+  .pp { font-family: Poppins, "Segoe UI", sans-serif; }
+  .abs { position: absolute; }
+
+  /* ═════ Style 1 · Clean light ═════ */
+  .s1 { background: #f7f8fc; color: #0f172a; }
+  .s1 .blob { position: absolute; border-radius: 50%; filter: blur(40px); opacity: .55; }
+  .s1 .top { left: 64px; right: 64px; top: 56px; display: flex; justify-content: space-between; align-items: center; }
+  .s1 .top img { height: 64px; }
+  .s1 .top span { font: 700 20px Poppins; letter-spacing: .12em; text-transform: uppercase; color: #2563eb; background: #fff; border: 2px solid #dbeafe; border-radius: 30px; padding: 12px 22px; }
+  .s1 h1 { left: 0; right: 0; top: 170px; text-align: center; font: 900 92px/1 Poppins; letter-spacing: -.03em; }
+  .s1 h1 span { color: #2563eb; }
+  .s1 .sub { left: 0; right: 0; top: 380px; text-align: center; font-size: 28px; color: #475569; }
+  .s1 .cards { left: 52px; right: 52px; top: 470px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+  .s1 .card { position: relative; border-radius: 36px; background: #fff; padding: 34px 26px 30px; box-shadow: 0 20px 50px rgba(15,23,42,.08); border: 2px solid #eef1f7; display: flex; flex-direction: column; }
+  .s1 .card .ic { width: 70px; height: 70px; border-radius: 22px; background: var(--soft); color: var(--c); display: flex; align-items: center; justify-content: center; }
+  .s1 .card .ic svg { width: 38px; height: 38px; }
+  .s1 .card .nm { margin-top: 18px; font: 800 30px/1.1 Poppins; }
+  .s1 .card .pr { margin-top: 18px; font: 900 64px/1 Poppins; letter-spacing: -.03em; color: var(--c); }
+  .s1 .card .pr sup { font-size: 30px; vertical-align: 24px; }
+  .s1 .card .ot { font-size: 18px; color: #64748b; font-weight: 600; margin-top: 4px; }
+  .s1 .card ul { list-style: none; margin-top: 22px; display: grid; gap: 12px; }
+  .s1 .card li { font-size: 20px; font-weight: 600; color: #334155; display: flex; gap: 10px; line-height: 1.25; }
+  .s1 .card li::before { content: "✓"; color: var(--c); font-weight: 900; }
+  .s1 .card.pop { background: #0f172a; color: #fff; border-color: #0f172a; transform: translateY(-20px); box-shadow: 0 30px 60px rgba(15,23,42,.35); }
+  .s1 .card.pop li { color: #e2e8f0; }
+  .s1 .card.pop .ot { color: #94a3b8; }
+  .s1 .card .tag { align-self: flex-start; margin-top: auto; padding-top: 22px; font-size: 16px; color: #64748b; font-weight: 600; }
+  .s1 .card.pop .tag { color: #94a3b8; }
+  .s1 .badge { position: absolute; top: 34px; right: 26px; background: #facc15; color: #0f172a; font: 800 14px Poppins; letter-spacing: .08em; padding: 6px 12px; border-radius: 20px; }
+  .s1 .trust { left: 0; right: 0; top: 1080px; text-align: center; font: 600 23px Inter; color: #334155; }
+  .s1 .foot { left: 0; right: 0; bottom: 0; height: 190px; background: #2563eb; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 64px; }
+  .s1 .foot b { display: block; font: 900 44px Poppins; }
+  .s1 .foot small { font-size: 22px; opacity: .85; }
+  .s1 .foot .btn { font: 800 28px Poppins; background: #fff; color: #1d4ed8; padding: 24px 36px; border-radius: 22px; }
+
+  /* ═════ Style 2 · Stacked rows ═════ */
+  .s2 { background: radial-gradient(900px 700px at 100% 0%, #1e40af, transparent 60%), radial-gradient(800px 700px at 0% 100%, #6d28d9, transparent 60%), #0b1437; color: #fff; }
+  .s2 .grid { position: absolute; inset: 0; opacity: .07; background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 60px 60px; }
+  .s2 .top { left: 64px; right: 64px; top: 56px; display: flex; justify-content: space-between; align-items: center; }
+  .s2 .top img { height: 62px; }
+  .s2 .top span { font: 700 21px Poppins; color: #fde047; }
+  .s2 h1 { left: 64px; top: 172px; font: 900 88px/1 Poppins; letter-spacing: -.035em; }
+  .s2 h1 span { color: #fde047; }
+  .s2 .sub { left: 64px; top: 386px; font-size: 28px; color: #cbd5e1; width: 760px; }
+  .s2 .rows { left: 52px; right: 52px; top: 470px; display: grid; gap: 22px; }
+  .s2 .row { display: grid; grid-template-columns: 120px 1fr auto; align-items: center; gap: 26px; border-radius: 32px; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.16); padding: 26px 32px 26px 26px; }
+  .s2 .row .no { width: 120px; height: 120px; border-radius: 28px; background: var(--g); display: flex; align-items: center; justify-content: center; font: 900 50px Poppins; }
+  .s2 .row .nm { font: 800 36px/1.1 Poppins; }
+  .s2 .row .chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .s2 .row .chips span { font-size: 18px; font-weight: 600; background: rgba(255,255,255,.12); border-radius: 20px; padding: 7px 14px; }
+  .s2 .row .pr { text-align: right; font: 900 72px/1 Poppins; letter-spacing: -.03em; }
+  .s2 .row .pr sup { font-size: 34px; vertical-align: 26px; }
+  .s2 .row .pr small { display: block; font: 600 18px Inter; color: #cbd5e1; letter-spacing: 0; margin-top: 6px; }
+  .s2 .row.pop { background: #fff; color: #0f172a; border-color: #fde047; box-shadow: 0 0 0 6px rgba(253,224,71,.35), 0 30px 60px rgba(0,0,0,.4); }
+  .s2 .row.pop .chips span { background: #ede9fe; color: #5b21b6; }
+  .s2 .row.pop .pr small { color: #64748b; }
+  .s2 .pill { display: inline-block; margin-left: 12px; vertical-align: middle; background: #fde047; color: #3b0764; font: 800 14px Poppins; letter-spacing: .08em; padding: 6px 12px; border-radius: 20px; }
+  .s2 .foot { left: 64px; right: 64px; bottom: 60px; display: flex; justify-content: space-between; align-items: center; padding-top: 34px; border-top: 2px solid rgba(255,255,255,.18); }
+  .s2 .foot b { display: block; font: 900 46px Poppins; }
+  .s2 .foot small { font-size: 22px; color: #cbd5e1; }
+  .s2 .foot small i { font-style: normal; color: #4ade80; font-weight: 700; }
+  .s2 .foot .btn { font: 900 28px Poppins; color: #0b1437; background: #fde047; padding: 24px 36px; border-radius: 22px; }
+
+  /* ═════ Style 3 · Comparison table on a sunny gradient ═════ */
+  .s3 { background: linear-gradient(150deg, #f97316 0%, #ec4899 55%, #8b5cf6 100%); color: #fff; }
+  .s3 .circle { position: absolute; border-radius: 50%; background: rgba(255,255,255,.12); }
+  .s3 .top { left: 64px; right: 64px; top: 56px; display: flex; justify-content: space-between; align-items: center; }
+  .s3 .top img { height: 62px; }
+  .s3 .top span { font: 800 20px Poppins; letter-spacing: .1em; background: #fff; color: #db2777; border-radius: 30px; padding: 12px 22px; text-transform: uppercase; }
+  .s3 h1 { left: 0; right: 0; top: 166px; text-align: center; font: 900 84px/1.02 Poppins; letter-spacing: -.03em; }
+  .s3 .sub { left: 0; right: 0; top: 352px; text-align: center; font-size: 27px; color: rgba(255,255,255,.92); }
+  .s3 .panel { left: 52px; right: 52px; top: 430px; background: #fff; color: #0f172a; border-radius: 40px; padding: 28px 30px 26px; box-shadow: 0 40px 90px rgba(76,5,25,.35); }
+  .s3 table { width: 100%; border-collapse: collapse; }
+  .s3 th { padding: 6px 8px 20px; vertical-align: bottom; }
+  .s3 th:first-child { text-align: left; font: 700 20px Poppins; color: #64748b; width: 34%; }
+  .s3 th .nm { font: 800 24px/1.15 Poppins; }
+  .s3 th .pr { font: 900 50px/1 Poppins; letter-spacing: -.03em; margin-top: 8px; }
+  .s3 th .pr sup { font-size: 24px; vertical-align: 18px; }
+  .s3 th .hd { border-radius: 26px; padding: 18px 8px 16px; background: var(--soft); color: var(--c); text-align: center; position: relative; }
+  .s3 th.pop .hd { background: var(--c); color: #fff; }
+  .s3 th.pop .hd .top-tag { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: #fde047; color: #3b0764; font: 800 13px Poppins; letter-spacing: .08em; padding: 6px 12px; border-radius: 16px; }
+  .s3 td { padding: 12px 8px; border-top: 2px solid #f1f5f9; font-size: 21px; font-weight: 600; text-align: center; }
+  .s3 td:first-child { text-align: left; color: #334155; }
+  .s3 .y { display: inline-flex; width: 36px; height: 36px; border-radius: 12px; align-items: center; justify-content: center; background: #dcfce7; color: #16a34a; font-weight: 900; }
+  .s3 .n { color: #cbd5e1; font-size: 26px; font-weight: 700; }
+  .s3 .foot { left: 64px; right: 64px; bottom: 48px; display: flex; justify-content: space-between; align-items: center; }
+  .s3 .foot b { display: block; font: 900 46px Poppins; }
+  .s3 .foot small { font-size: 22px; color: rgba(255,255,255,.9); }
+  .s3 .foot .btn { font: 900 28px Poppins; background: #0f172a; color: #fff; padding: 24px 36px; border-radius: 22px; }
+
+  /* ═════ Style 4 · Dark glass with devices ═════ */
+  .s4 { background: #05060f; color: #fff; }
+  .s4 .glow { position: absolute; border-radius: 50%; filter: blur(60px); }
+  .s4 .top { left: 64px; right: 64px; top: 56px; display: flex; justify-content: space-between; align-items: center; }
+  .s4 .top img { height: 62px; }
+  .s4 .top span { font: 600 20px Inter; color: #a5b4fc; border: 1.5px solid rgba(165,180,252,.4); border-radius: 30px; padding: 11px 20px; }
+  .s4 h1 { left: 0; right: 0; top: 164px; text-align: center; font: 900 88px/1.02 Poppins; letter-spacing: -.03em; }
+  .s4 h1 span { background: linear-gradient(90deg, #22d3ee, #a78bfa, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .s4 .sub { left: 0; right: 0; top: 362px; text-align: center; font-size: 27px; color: #94a3b8; }
+  .s4 .cards { left: 46px; right: 46px; top: 462px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .s4 .card { position: relative; border-radius: 34px; background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.03)); border: 1.5px solid rgba(255,255,255,.16); padding: 26px 24px 26px; text-align: center; }
+  .s4 .card.pop { border-color: var(--c); box-shadow: 0 0 60px rgba(167,139,250,.35); }
+  .s4 .dev { height: 230px; display: flex; align-items: center; justify-content: center; }
+  .s4 .mon { width: 210px; height: 140px; border-radius: 14px; border: 8px solid #1f2937; background: var(--g); position: relative; }
+  .s4 .mon::after { content: ""; position: absolute; left: 50%; bottom: -36px; width: 70px; height: 26px; transform: translateX(-50%); background: #1f2937; border-radius: 0 0 8px 8px; }
+  .s4 .mon i, .s4 .tab i, .s4 .ph i { display: block; background: rgba(255,255,255,.85); border-radius: 4px; }
+  .s4 .tab { width: 220px; height: 150px; border-radius: 16px; border: 8px solid #1f2937; background: #0f172a; display: grid; grid-template-columns: 50px 1fr; overflow: hidden; }
+  .s4 .tab .sd { background: var(--c); }
+  .s4 .tab .mn { padding: 10px; display: flex; align-items: flex-end; gap: 7px; }
+  .s4 .tab .mn b { flex: 1; background: var(--c); border-radius: 3px 3px 0 0; opacity: .85; }
+  .s4 .ph { width: 100px; height: 180px; border-radius: 20px; border: 7px solid #1f2937; background: #fff; padding: 12px 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-content: start; }
+  .s4 .ph b { height: 46px; border-radius: 7px; background: var(--soft2); }
+  .s4 .ph .cart { grid-column: 1 / -1; height: 22px; border-radius: 7px; background: var(--c); }
+  .s4 .nm { margin-top: 14px; font: 800 28px/1.1 Poppins; }
+  .s4 .pr { margin-top: 14px; font: 900 62px/1 Poppins; letter-spacing: -.03em; color: var(--c); }
+  .s4 .pr sup { font-size: 28px; vertical-align: 22px; }
+  .s4 ul { list-style: none; margin-top: 18px; display: grid; gap: 10px; text-align: left; }
+  .s4 li { font-size: 19px; color: #cbd5e1; font-weight: 500; display: flex; gap: 10px; line-height: 1.25; }
+  .s4 li::before { content: "●"; color: var(--c); font-size: 14px; margin-top: 4px; }
+  .s4 .pt { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 800 14px Poppins; letter-spacing: .1em; background: var(--c); color: #05060f; padding: 6px 14px; border-radius: 20px; }
+  .s4 .foot { left: 46px; right: 46px; bottom: 50px; border-radius: 30px; background: linear-gradient(90deg, #4f46e5, #db2777); display: flex; justify-content: space-between; align-items: center; padding: 30px 40px; }
+  .s4 .foot b { display: block; font: 900 44px Poppins; }
+  .s4 .foot small { font-size: 21px; opacity: .9; }
+  .s4 .foot .btn { font: 900 26px Poppins; background: #fff; color: #4338ca; padding: 22px 32px; border-radius: 20px; }
+
+  /* ═════ Style 5 · Bold editorial ═════ */
+  .s5 { background: #f4f1ea; color: #111; }
+  .s5 .top { left: 64px; right: 64px; top: 56px; display: flex; justify-content: space-between; align-items: center; }
+  .s5 .top img { height: 60px; }
+  .s5 .top span { font: 700 22px "Space Grotesk"; letter-spacing: .06em; }
+  .s5 .rule { left: 64px; right: 64px; height: 3px; background: #111; }
+  .s5 h1 { left: 60px; top: 172px; font: 900 118px/1.02 Poppins; letter-spacing: -.05em; text-transform: uppercase; }
+  .s5 h1 span { background: #c6f432; padding: 0 16px; display: inline-block; line-height: 1.05; margin-top: 8px; }
+  .s5 .sub { left: 64px; top: 452px; font: 500 30px/1.35 "Space Grotesk"; width: 900px; }
+  .s5 .list { left: 64px; right: 64px; top: 548px; }
+  .s5 .item { display: grid; grid-template-columns: 80px 1fr auto; align-items: center; gap: 24px; padding: 22px 0; border-bottom: 3px solid #111; }
+  .s5 .item:first-child { border-top: 3px solid #111; }
+  .s5 .item .no { font: 700 34px "Space Grotesk"; }
+  .s5 .item .nm { font: 800 44px/1 Poppins; letter-spacing: -.02em; }
+  .s5 .item .ft { margin-top: 10px; font: 500 21px "Space Grotesk"; color: #444; }
+  .s5 .item .pr { font: 900 80px/1 Poppins; letter-spacing: -.04em; }
+  .s5 .item .pr sup { font-size: 36px; vertical-align: 30px; }
+  .s5 .item.pop .pr { background: #c6f432; padding: 6px 18px; border-radius: 14px; }
+  .s5 .item .hot { display: inline-block; margin-left: 14px; vertical-align: middle; font: 700 16px "Space Grotesk"; background: #111; color: #c6f432; padding: 6px 12px; border-radius: 8px; letter-spacing: .04em; }
+  .s5 .note { left: 64px; top: 1072px; font: 500 22px "Space Grotesk"; color: #444; }
+  .s5 .foot { left: 0; right: 0; bottom: 0; height: 200px; background: #111; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 64px; }
+  .s5 .foot b { display: block; font: 900 48px Poppins; color: #c6f432; }
+  .s5 .foot small { font: 500 22px "Space Grotesk"; color: #ddd; }
+  .s5 .foot .btn { font: 800 28px Poppins; background: #c6f432; color: #111; padding: 24px 36px; border-radius: 16px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  const ICON = {
+    static: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>',
+    dynamic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+    ecom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 002 1.6h8.6a2 2 0 002-1.6L22 7H6"/></svg>',
+  };
+  const PK = [
+    { id: "static", name: "Static Website", two: "Static<br>Website", short: "Static", price: "3,999", c: "#2563eb", soft: "#dbeafe", soft2: "#bfdbfe", g: "linear-gradient(140deg,#2563eb,#38bdf8)",
+      f: ["Up to 5 pages", "Mobile-friendly design", "Contact & WhatsApp", "Basic SEO setup"], best: "Shops · Clinics · Portfolios" },
+    { id: "dynamic", name: "Dynamic Website", two: "Dynamic<br>Website", short: "Dynamic", price: "6,599", c: "#7c3aed", soft: "#ede9fe", soft2: "#ddd6fe", g: "linear-gradient(140deg,#7c3aed,#db2777)", pop: true,
+      f: ["Admin panel to edit content", "Up to 10 pages", "Blog, gallery & news", "Enquiry management"], best: "Schools · Agencies · Companies" },
+    { id: "ecom", name: "E-commerce Website", two: "E-commerce<br>Website", short: "E-commerce", price: "9,999", c: "#059669", soft: "#d1fae5", soft2: "#a7f3d0", g: "linear-gradient(140deg,#059669,#22c55e)",
+      f: ["Products & cart", "UPI & card payments", "Order & stock management", "Coupons & offers"], best: "Retail · Fashion · Food" },
+  ];
+  const PH = "+91 93614 30865", MAIL = "contact@dheenex.com";
+  const LOGO_W = "assets/dheenex-technology-logo-white.png", LOGO_C = "assets/dheenex-technology-logo.png";
+  const vars = (p) => `--c:${p.c};--soft:${p.soft};--soft2:${p.soft2};--g:${p.g}`;
+  const price = (p) => `<sup>₹</sup>${p.price}`;
+
+  const S = {
+    1: () => `<div class="P s1">
+      <div class="blob" style="width:520px;height:520px;left:-160px;top:-120px;background:#bfdbfe"></div>
+      <div class="blob" style="width:480px;height:480px;right:-160px;top:200px;background:#e9d5ff"></div>
+      <div class="blob" style="width:520px;height:520px;left:300px;bottom:40px;background:#bbf7d0"></div>
+      <div class="abs top"><img src="${LOGO_C}"><span>Website packages</span></div>
+      <h1 class="abs">Websites that<br><span>grow your business</span></h1>
+      <p class="abs sub">Simple prices. Professional design. Built by DheeneX.</p>
+      <div class="abs cards">${PK.map((p) => `<div class="card ${p.pop ? "pop" : ""}" style="${vars(p)}">
+        <div class="ic">${ICON[p.id]}</div>${p.pop ? '<span class="badge">MOST POPULAR</span>' : ""}
+        <div class="nm">${p.two}</div>
+        <div class="pr">${price(p)}</div><div class="ot">one-time</div>
+        <ul>${p.f.map((x) => `<li>${x}</li>`).join("")}</ul>
+        <div class="tag">${p.best}</div></div>`).join("")}</div>
+      <div class="abs trust">📱 Mobile-ready &nbsp;·&nbsp; ⚡ Fast &nbsp;·&nbsp; 🔍 SEO-friendly &nbsp;·&nbsp; 🔒 Secure HTTPS</div>
+      <div class="abs foot"><div><small>Call or WhatsApp</small><b>${PH}</b><small>${MAIL}</small></div><span class="btn">Book now →</span></div>
+    </div>`,
+
+    2: () => `<div class="P s2"><div class="grid"></div>
+      <div class="abs top"><img src="${LOGO_W}"><span>Website packages</span></div>
+      <h1 class="abs">3 ways to take<br>your business <span>online</span></h1>
+      <p class="abs sub">Choose the website that fits your business. We design, build and launch it.</p>
+      <div class="abs rows">${PK.map((p, i) => `<div class="row ${p.pop ? "pop" : ""}" style="${vars(p)}">
+        <div class="no">0${i + 1}</div>
+        <div><div class="nm">${p.name}${p.pop ? '<span class="pill">MOST POPULAR</span>' : ""}</div>
+          <div class="chips">${p.f.slice(0, 3).map((x) => `<span>${x}</span>`).join("")}</div></div>
+        <div class="pr">${price(p)}<small>one-time</small></div></div>`).join("")}</div>
+      <div class="abs foot"><div><small>Call or <i>WhatsApp</i></small><b>${PH}</b><small>${MAIL}</small></div><span class="btn">Book your website →</span></div>
+    </div>`,
+
+    3: () => {
+      const rows = [
+        ["Mobile-friendly design", 1, 1, 1], ["Contact form & WhatsApp", 1, 1, 1], ["SEO setup", 1, 1, 1],
+        ["Pages", "Up to 5", "Up to 10", "Store"], ["Admin panel", 0, 1, 1], ["Blog, gallery & news", 0, 1, 0],
+        ["Online payments (UPI, cards)", 0, 0, 1], ["Order & stock management", 0, 0, 1],
+      ];
+      const cell = (v) => (v === 1 ? '<span class="y">✓</span>' : v === 0 ? '<span class="n">—</span>' : v);
+      return `<div class="P s3">
+      <div class="circle" style="width:420px;height:420px;right:-140px;top:-120px"></div>
+      <div class="circle" style="width:300px;height:300px;left:-110px;top:300px"></div>
+      <div class="abs top"><img src="${LOGO_W}"><span>Compare &amp; choose</span></div>
+      <h1 class="abs">The right website<br>for every business</h1>
+      <p class="abs sub">Compare our three packages side by side.</p>
+      <div class="abs panel"><table>
+        <tr><th>What you get</th>${PK.map((p) => `<th class="${p.pop ? "pop" : ""}" style="${vars(p)}"><div class="hd">${p.pop ? '<span class="top-tag">MOST POPULAR</span>' : ""}<div class="nm">${p.short}</div><div class="pr">${price(p)}</div></div></th>`).join("")}</tr>
+        ${rows.map((r) => `<tr><td>${r[0]}</td>${r.slice(1).map((v) => `<td>${cell(v)}</td>`).join("")}</tr>`).join("")}
+      </table></div>
+      <div class="abs foot"><div><small>Call or WhatsApp</small><b>${PH}</b><small>${MAIL}</small></div><span class="btn">Book now →</span></div>
+    </div>`;
+    },
+
+    4: () => {
+      const dev = {
+        static: '<div class="mon" style="padding:16px"><i style="width:70%;height:12px"></i><i style="width:45%;height:8px;margin-top:10px;opacity:.7"></i><i style="width:60px;height:20px;margin-top:16px;background:#fde047"></i></div>',
+        dynamic: '<div class="tab"><div class="sd"></div><div class="mn"><b style="height:40%"></b><b style="height:70%"></b><b style="height:55%"></b><b style="height:90%"></b><b style="height:75%"></b></div></div>',
+        ecom: '<div class="ph"><b></b><b></b><b></b><b></b><span class="cart"></span></div>',
+      };
+      return `<div class="P s4">
+      <div class="glow" style="width:620px;height:620px;left:-200px;top:-160px;background:rgba(34,211,238,.35)"></div>
+      <div class="glow" style="width:620px;height:620px;right:-220px;top:280px;background:rgba(167,139,250,.35)"></div>
+      <div class="glow" style="width:620px;height:620px;left:240px;bottom:-280px;background:rgba(244,114,182,.3)"></div>
+      <div class="abs top"><img src="${LOGO_W}"><span>Web design &amp; development</span></div>
+      <h1 class="abs">Launch your<br><span>website today</span></h1>
+      <p class="abs sub">Three packages. One expert team.</p>
+      <div class="abs cards">${PK.map((p) => `<div class="card ${p.pop ? "pop" : ""}" style="${vars(p)}">
+        ${p.pop ? '<span class="pt">MOST POPULAR</span>' : ""}<div class="dev">${dev[p.id]}</div>
+        <div class="nm">${p.two}</div><div class="pr">${price(p)}</div>
+        <ul>${p.f.map((x) => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>
+      <div class="abs foot"><div><small>Call or WhatsApp</small><b>${PH}</b><small>${MAIL}</small></div><span class="btn">Book now →</span></div>
+    </div>`;
+    },
+
+    5: () => `<div class="P s5">
+      <div class="abs top"><img src="${LOGO_C}"><span>WEBSITE PACKAGES · 2026</span></div>
+      <div class="abs rule" style="top:146px"></div>
+      <h1 class="abs">Get your<br><span>website.</span></h1>
+      <p class="abs sub">Designed, developed and launched by DheeneX.</p>
+      <div class="abs list">${PK.map((p, i) => `<div class="item ${p.pop ? "pop" : ""}">
+        <div class="no">0${i + 1}</div>
+        <div><div class="nm">${p.name}${p.pop ? '<span class="hot">MOST POPULAR</span>' : ""}</div><div class="ft">${p.f.slice(0, 3).join(" · ")}</div></div>
+        <div class="pr">${price(p)}</div></div>`).join("")}</div>
+      <p class="abs note">One-time development · Mobile-ready · SEO-friendly · Secure HTTPS</p>
+      <div class="abs foot"><div><small>Call or WhatsApp</small><b>${PH}</b><small>${MAIL}</small></div><span class="btn">Book now →</span></div>
+    </div>`,
+  };
+  const n = location.hash.slice(1) || "1";
+  document.getElementById("root").innerHTML = (S[n] || S[1])();
+</script>
+</body>
+</html>
