@@ -44,7 +44,7 @@ PLANS = [
         "Course certificate",
         "Placement preparation: mock interview and resume review",
         "Internship opportunity for eligible students",
-    ], False),
+    ], True),
     (21, "Professional Program", "The full program with advanced topics and a larger project.", [
         "Everything in the 16-day program",
         "Advanced topics and extra lab practice",
@@ -52,7 +52,7 @@ PLANS = [
         "More mock interviews and coding practice",
         "Course certificate",
         "Internship opportunity for eligible students",
-    ], True),
+    ], False),
 ]
 
 # Fee per student in rupees for each course group, one fee per plan, in the same order as PLANS.
@@ -64,10 +64,10 @@ FEES = [
     ("Full Stack & App Development", ["MERN Stack Development", "Java Full Stack Development",
                                       "Python Full Stack Development", "React & Next.js",
                                       "React Native App Development"],
-     (1500, 2000, 2800, 3500)),
+     (1200, 1600, 2200, 2800)),
     ("AI & Data", ["AI with Full Stack Development", "Artificial Intelligence & Machine Learning (AI/ML)",
                    "Data Science", "Generative AI (Gen AI)", "Agentic AI"],
-     (1800, 2400, 3200, 4000)),
+     (1500, 2000, 2800, 3500)),
 ]
 
 LONGER_NOTE = ("Need more than 21 days? We also provide <b>1-month, 2-month and semester-long programs</b>, "
