@@ -1,5 +1,5 @@
 # Builds one branded syllabus PDF per course from courses_data.py.
-# Run:  python build_pdfs.py   (writes the PDFs next to this file)
+# Run:  python build_pdfs.py   (writes the PDFs next to this file; add numbers, e.g. 12 13, to build only those)
 import os
 from xml.sax.saxutils import escape
 
@@ -86,7 +86,7 @@ def header_footer(canvas, doc):
     canvas.setFont("Seg", 8)
     canvas.setFillColor(MUTED)
     canvas.drawString(MARGIN, 9.5 * mm,
-                      "DHEENEX TECHNOLOGY  |  Perambalur, Tamil Nadu  |  contact@dheenex.com  |  +91 93614 30865")
+                      "DHEENEX TECHNOLOGY  |  www.dheenex.com  |  contact@dheenex.com  |  +91 93614 30865")
     canvas.drawRightString(PAGE_W - MARGIN, 9.5 * mm, f"Page {doc.page}")
     canvas.restoreState()
 
@@ -198,7 +198,7 @@ def build(course):
         Paragraph("Call or WhatsApp <b>+91 93614 30865</b>  |  Email <b>contact@dheenex.com</b>  |  "
                   "Visit <b>www.dheenex.com</b>", S["body"]),
         Spacer(1, 3),
-        p("DHEENEX TECHNOLOGY, 1/291, Anna Nagar, Ogalur, Kunnam Tk, Perambalur, Tamil Nadu", "label"),
+        p("DHEENEX TECHNOLOGY", "label"),
     ])))
 
     doc.build(st, onFirstPage=header_footer, onLaterPages=header_footer)
@@ -206,5 +206,8 @@ def build(course):
 
 
 if __name__ == "__main__":
+    import sys
+    only = sys.argv[1:]  # e.g. `python build_pdfs.py 12 13` builds only those courses
     for c in COURSES:
-        print(build(c))
+        if not only or c["slug"].split("-")[0] in only:
+            print(build(c))

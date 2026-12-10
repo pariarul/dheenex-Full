@@ -51,6 +51,12 @@
       "port": 3001
     },
     {
+      "name": "web-built",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd DheeneX_web && npx next start -p 3011"],
+      "port": 3011
+    },
+    {
       "name": "admin-local-cms",
       "runtimeExecutable": "cmd",
       "runtimeArgs": [
